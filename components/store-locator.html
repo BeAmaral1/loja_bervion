@@ -1,0 +1,648 @@
+<!-- Store Locator Component -->
+<div class="store-locator-component">
+    <!-- Store Locator Header -->
+    <section class="text-center mb-5">
+        <h2 class="display-5 fw-bold mb-3">Nossas Lojas</h2>
+        <p class="lead text-muted">Encontre a loja ModaStyle mais próxima de você</p>
+    </section>
+
+    <!-- Search and Filter -->
+    <div class="row mb-4">
+        <div class="col-lg-6">
+            <div class="input-group">
+                <input type="text" class="form-control" id="storeSearch" 
+                       placeholder="Digite sua cidade ou CEP...">
+                <button class="btn btn-primary" type="button" id="searchStores">
+                    <i class="bi bi-search"></i> Buscar
+                </button>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <select class="form-select" id="stateFilter">
+                <option value="">Todos os Estados</option>
+                <option value="SP">São Paulo</option>
+                <option value="RJ">Rio de Janeiro</option>
+                <option value="MG">Minas Gerais</option>
+                <option value="RS">Rio Grande do Sul</option>
+                <option value="PR">Paraná</option>
+                <option value="SC">Santa Catarina</option>
+            </select>
+        </div>
+        <div class="col-lg-3">
+            <select class="form-select" id="serviceFilter">
+                <option value="">Todos os Serviços</option>
+                <option value="pickup">Retirada na Loja</option>
+                <option value="fitting">Prova de Roupas</option>
+                <option value="alterations">Ajustes</option>
+                <option value="returns">Trocas e Devoluções</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+        <!-- Store List -->
+        <div class="col-lg-6">
+            <div class="store-list-container">
+                <h4 class="mb-3">
+                    <i class="bi bi-geo-alt-fill text-primary me-2"></i>
+                    Lojas Encontradas (<span id="storeCount">6</span>)
+                </h4>
+                
+                <div id="storeList" class="store-list">
+                    <!-- Store items will be populated by JavaScript -->
+                </div>
+                
+                <!-- No results message -->
+                <div id="noResults" class="text-center py-5 d-none">
+                    <i class="bi bi-search text-muted display-1"></i>
+                    <h5 class="text-muted mt-3">Nenhuma loja encontrada</h5>
+                    <p class="text-muted">Tente ajustar os filtros ou buscar por outra localização.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="col-lg-6">
+            <div class="map-container sticky-top" style="top: 2rem;">
+                <h4 class="mb-3">
+                    <i class="bi bi-map text-primary me-2"></i>
+                    Localização das Lojas
+                </h4>
+                
+                <!-- Map Placeholder -->
+                <div id="mapContainer" class="map-placeholder bg-light rounded d-flex align-items-center justify-content-center" 
+                     style="height: 400px; border: 2px dashed #dee2e6;">
+                    <div class="text-center">
+                        <i class="bi bi-geo-alt-fill text-primary display-1"></i>
+                        <h5 class="text-muted mt-3">Mapa das Lojas</h5>
+                        <p class="text-muted mb-3">Configure uma API key para exibir o mapa interativo</p>
+                        <small class="text-muted">
+                            Suporte para Google Maps e Mapbox<br>
+                            Consulte o README.md para instruções
+                        </small>
+                    </div>
+                </div>
+                
+                <!-- Map Legend -->
+                <div class="map-legend mt-3">
+                    <div class="d-flex flex-wrap gap-3">
+                        <div class="d-flex align-items-center">
+                            <div class="legend-marker bg-primary rounded-circle me-2" 
+                                 style="width: 12px; height: 12px;"></div>
+                            <small class="text-muted">Loja Principal</small>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="legend-marker bg-success rounded-circle me-2" 
+                                 style="width: 12px; height: 12px;"></div>
+                            <small class="text-muted">Loja com Todos os Serviços</small>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="legend-marker bg-warning rounded-circle me-2" 
+                                 style="width: 12px; height: 12px;"></div>
+                            <small class="text-muted">Loja Básica</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Services Info -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-info-circle text-primary me-2"></i>
+                        Serviços Disponíveis nas Lojas
+                    </h5>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-bag-check text-success me-2"></i>
+                                <small><strong>Retirada na Loja:</strong> Retire seus pedidos online</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-person-check text-info me-2"></i>
+                                <small><strong>Prova de Roupas:</strong> Experimente antes de comprar</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-scissors text-warning me-2"></i>
+                                <small><strong>Ajustes:</strong> Serviços de costura</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-arrow-repeat text-danger me-2"></i>
+                                <small><strong>Trocas:</strong> Trocas e devoluções</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Store Locator Styles -->
+<style>
+.store-locator-component {
+    padding: 2rem 0;
+}
+
+.store-item {
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.store-item:hover {
+    border-color: #0d6efd;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transform: translateY(-2px);
+}
+
+.store-item.active {
+    border-color: #0d6efd;
+    background-color: #f8f9ff;
+}
+
+.store-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.store-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.service-badge {
+    background-color: #e9ecef;
+    color: #495057;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 1rem;
+}
+
+.map-placeholder {
+    border: 2px dashed #dee2e6 !important;
+    background: linear-gradient(45deg, #f8f9fa 25%, transparent 25%), 
+                linear-gradient(-45deg, #f8f9fa 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #f8f9fa 75%), 
+                linear-gradient(-45deg, transparent 75%, #f8f9fa 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.legend-marker {
+    flex-shrink: 0;
+}
+
+.store-distance {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.store-hours {
+    color: #198754;
+    font-weight: 500;
+}
+
+.store-hours.closed {
+    color: #dc3545;
+}
+
+@media (max-width: 991.98px) {
+    .map-container {
+        margin-top: 2rem;
+    }
+    
+    .map-container.sticky-top {
+        position: relative !important;
+        top: auto !important;
+    }
+}
+</style>
+
+<!-- Store Locator JavaScript -->
+<script>
+// Store data - in a real application, this would come from an API
+const storeData = [
+    {
+        id: 1,
+        name: "ModaStyle Shopping Center Norte",
+        address: "Av. Otto Baumgart, 500 - Vila Guilherme, São Paulo - SP",
+        cep: "02049-000",
+        phone: "(11) 2345-6789",
+        state: "SP",
+        city: "São Paulo",
+        type: "flagship",
+        coordinates: { lat: -23.5505, lng: -46.6333 },
+        hours: {
+            weekdays: "10:00 - 22:00",
+            saturday: "10:00 - 22:00",
+            sunday: "14:00 - 20:00"
+        },
+        services: ["pickup", "fitting", "alterations", "returns"],
+        isOpen: true
+    },
+    {
+        id: 2,
+        name: "ModaStyle Paulista",
+        address: "Av. Paulista, 1230 - Bela Vista, São Paulo - SP",
+        cep: "01310-100",
+        phone: "(11) 3456-7890",
+        state: "SP",
+        city: "São Paulo",
+        type: "full",
+        coordinates: { lat: -23.5618, lng: -46.6565 },
+        hours: {
+            weekdays: "09:00 - 21:00",
+            saturday: "09:00 - 21:00",
+            sunday: "12:00 - 18:00"
+        },
+        services: ["pickup", "fitting", "returns"],
+        isOpen: true
+    },
+    {
+        id: 3,
+        name: "ModaStyle Rio Sul",
+        address: "R. Lauro Muller, 116 - Botafogo, Rio de Janeiro - RJ",
+        cep: "22290-160",
+        phone: "(21) 2345-6789",
+        state: "RJ",
+        city: "Rio de Janeiro",
+        type: "full",
+        coordinates: { lat: -22.9519, lng: -43.1823 },
+        hours: {
+            weekdays: "10:00 - 22:00",
+            saturday: "10:00 - 22:00",
+            sunday: "15:00 - 21:00"
+        },
+        services: ["pickup", "fitting", "alterations", "returns"],
+        isOpen: true
+    },
+    {
+        id: 4,
+        name: "ModaStyle Barra da Tijuca",
+        address: "Av. das Américas, 4666 - Barra da Tijuca, Rio de Janeiro - RJ",
+        cep: "22649-900",
+        phone: "(21) 3456-7890",
+        state: "RJ",
+        city: "Rio de Janeiro",
+        type: "basic",
+        coordinates: { lat: -23.0045, lng: -43.3198 },
+        hours: {
+            weekdays: "10:00 - 22:00",
+            saturday: "10:00 - 22:00",
+            sunday: "14:00 - 20:00"
+        },
+        services: ["pickup", "returns"],
+        isOpen: false
+    },
+    {
+        id: 5,
+        name: "ModaStyle BH Shopping",
+        address: "BR-356, 3049 - Belvedere, Belo Horizonte - MG",
+        cep: "30320-900",
+        phone: "(31) 2345-6789",
+        state: "MG",
+        city: "Belo Horizonte",
+        type: "full",
+        coordinates: { lat: -19.9245, lng: -43.9352 },
+        hours: {
+            weekdays: "10:00 - 22:00",
+            saturday: "10:00 - 22:00",
+            sunday: "14:00 - 20:00"
+        },
+        services: ["pickup", "fitting", "returns"],
+        isOpen: true
+    },
+    {
+        id: 6,
+        name: "ModaStyle Porto Alegre",
+        address: "Av. Praia de Belas, 1181 - Praia de Belas, Porto Alegre - RS",
+        cep: "90110-000",
+        phone: "(51) 3456-7890",
+        state: "RS",
+        city: "Porto Alegre",
+        type: "basic",
+        coordinates: { lat: -30.0346, lng: -51.2177 },
+        hours: {
+            weekdays: "10:00 - 22:00",
+            saturday: "10:00 - 22:00",
+            sunday: "14:00 - 20:00"
+        },
+        services: ["pickup", "returns"],
+        isOpen: true
+    }
+];
+
+// Service names mapping
+const serviceNames = {
+    pickup: "Retirada na Loja",
+    fitting: "Prova de Roupas",
+    alterations: "Ajustes",
+    returns: "Trocas e Devoluções"
+};
+
+// Store type badges
+const storeTypeBadges = {
+    flagship: { class: "bg-primary", text: "Loja Principal" },
+    full: { class: "bg-success", text: "Serviços Completos" },
+    basic: { class: "bg-warning text-dark", text: "Loja Básica" }
+};
+
+// Initialize store locator
+function initializeStoreLocator() {
+    renderStoreList(storeData);
+    setupEventListeners();
+    updateStoreCount(storeData.length);
+}
+
+// Render store list
+function renderStoreList(stores) {
+    const storeList = document.getElementById('storeList');
+    const noResults = document.getElementById('noResults');
+    
+    if (stores.length === 0) {
+        storeList.innerHTML = '';
+        noResults.classList.remove('d-none');
+        return;
+    }
+    
+    noResults.classList.add('d-none');
+    
+    storeList.innerHTML = stores.map(store => `
+        <div class="store-item" data-store-id="${store.id}" onclick="selectStore(${store.id})">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="mb-1">${store.name}</h5>
+                <span class="badge store-badge ${storeTypeBadges[store.type].class}">
+                    ${storeTypeBadges[store.type].text}
+                </span>
+            </div>
+            
+            <div class="mb-2">
+                <i class="bi bi-geo-alt text-muted me-1"></i>
+                <span class="text-muted">${store.address}</span>
+            </div>
+            
+            <div class="mb-2">
+                <i class="bi bi-telephone text-muted me-1"></i>
+                <span class="text-muted">${store.phone}</span>
+            </div>
+            
+            <div class="mb-2">
+                <i class="bi bi-clock text-muted me-1"></i>
+                <span class="store-hours ${store.isOpen ? '' : 'closed'}">
+                    ${store.isOpen ? 'Aberto hoje: ' + getCurrentHours(store) : 'Fechado hoje'}
+                </span>
+            </div>
+            
+            <div class="store-services">
+                ${store.services.map(service => `
+                    <span class="service-badge">${serviceNames[service]}</span>
+                `).join('')}
+            </div>
+            
+            <div class="mt-3">
+                <button class="btn btn-outline-primary btn-sm me-2" onclick="getDirections(${store.id})">
+                    <i class="bi bi-navigation me-1"></i>Como Chegar
+                </button>
+                <button class="btn btn-outline-secondary btn-sm" onclick="viewStoreDetails(${store.id})">
+                    <i class="bi bi-info-circle me-1"></i>Detalhes
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Get current hours for a store
+function getCurrentHours(store) {
+    const today = new Date().getDay();
+    if (today === 0) return store.hours.sunday;
+    if (today === 6) return store.hours.saturday;
+    return store.hours.weekdays;
+}
+
+// Setup event listeners
+function setupEventListeners() {
+    // Search functionality
+    document.getElementById('searchStores').addEventListener('click', performSearch);
+    document.getElementById('storeSearch').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') performSearch();
+    });
+    
+    // Filter functionality
+    document.getElementById('stateFilter').addEventListener('change', applyFilters);
+    document.getElementById('serviceFilter').addEventListener('change', applyFilters);
+}
+
+// Perform search
+function performSearch() {
+    const searchTerm = document.getElementById('storeSearch').value.toLowerCase();
+    let filteredStores = storeData;
+    
+    if (searchTerm) {
+        filteredStores = storeData.filter(store => 
+            store.name.toLowerCase().includes(searchTerm) ||
+            store.address.toLowerCase().includes(searchTerm) ||
+            store.city.toLowerCase().includes(searchTerm) ||
+            store.cep.includes(searchTerm)
+        );
+    }
+    
+    applyFiltersToStores(filteredStores);
+}
+
+// Apply filters
+function applyFilters() {
+    const searchTerm = document.getElementById('storeSearch').value.toLowerCase();
+    let filteredStores = storeData;
+    
+    // Apply search filter
+    if (searchTerm) {
+        filteredStores = filteredStores.filter(store => 
+            store.name.toLowerCase().includes(searchTerm) ||
+            store.address.toLowerCase().includes(searchTerm) ||
+            store.city.toLowerCase().includes(searchTerm) ||
+            store.cep.includes(searchTerm)
+        );
+    }
+    
+    applyFiltersToStores(filteredStores);
+}
+
+// Apply filters to store list
+function applyFiltersToStores(stores) {
+    const stateFilter = document.getElementById('stateFilter').value;
+    const serviceFilter = document.getElementById('serviceFilter').value;
+    
+    let filteredStores = stores;
+    
+    // Apply state filter
+    if (stateFilter) {
+        filteredStores = filteredStores.filter(store => store.state === stateFilter);
+    }
+    
+    // Apply service filter
+    if (serviceFilter) {
+        filteredStores = filteredStores.filter(store => store.services.includes(serviceFilter));
+    }
+    
+    renderStoreList(filteredStores);
+    updateStoreCount(filteredStores.length);
+}
+
+// Update store count
+function updateStoreCount(count) {
+    document.getElementById('storeCount').textContent = count;
+}
+
+// Select store (highlight and show on map)
+function selectStore(storeId) {
+    // Remove active class from all stores
+    document.querySelectorAll('.store-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    // Add active class to selected store
+    const selectedStore = document.querySelector(`[data-store-id="${storeId}"]`);
+    if (selectedStore) {
+        selectedStore.classList.add('active');
+        
+        // In a real implementation, this would center the map on the selected store
+        console.log('Selected store:', storeId);
+        showToast(`Loja selecionada: ${storeData.find(s => s.id === storeId).name}`, 'info');
+    }
+}
+
+// Get directions to store
+function getDirections(storeId) {
+    const store = storeData.find(s => s.id === storeId);
+    if (store) {
+        // In a real implementation, this would open directions in Google Maps or similar
+        const address = encodeURIComponent(store.address);
+        const url = `https://www.google.com/maps/dir/?api=1&destination=${address}`;
+        window.open(url, '_blank');
+    }
+}
+
+// View store details
+function viewStoreDetails(storeId) {
+    const store = storeData.find(s => s.id === storeId);
+    if (store) {
+        const modal = new bootstrap.Modal(document.getElementById('storeDetailsModal') || createStoreDetailsModal());
+        populateStoreDetailsModal(store);
+        modal.show();
+    }
+}
+
+// Create store details modal
+function createStoreDetailsModal() {
+    const modalHtml = `
+        <div class="modal fade" id="storeDetailsModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="storeDetailsTitle"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" id="storeDetailsBody">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        <button type="button" class="btn btn-primary" id="getDirectionsBtn">
+                            <i class="bi bi-navigation me-1"></i>Como Chegar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    return document.getElementById('storeDetailsModal');
+}
+
+// Populate store details modal
+function populateStoreDetailsModal(store) {
+    document.getElementById('storeDetailsTitle').textContent = store.name;
+    
+    const body = document.getElementById('storeDetailsBody');
+    body.innerHTML = `
+        <div class="row">
+            <div class="col-md-6">
+                <h6><i class="bi bi-geo-alt text-primary me-2"></i>Endereço</h6>
+                <p>${store.address}<br>CEP: ${store.cep}</p>
+                
+                <h6><i class="bi bi-telephone text-primary me-2"></i>Telefone</h6>
+                <p>${store.phone}</p>
+                
+                <h6><i class="bi bi-clock text-primary me-2"></i>Horário de Funcionamento</h6>
+                <p>
+                    <strong>Segunda a Sexta:</strong> ${store.hours.weekdays}<br>
+                    <strong>Sábado:</strong> ${store.hours.saturday}<br>
+                    <strong>Domingo:</strong> ${store.hours.sunday}
+                </p>
+            </div>
+            <div class="col-md-6">
+                <h6><i class="bi bi-tags text-primary me-2"></i>Tipo de Loja</h6>
+                <p><span class="badge ${storeTypeBadges[store.type].class}">${storeTypeBadges[store.type].text}</span></p>
+                
+                <h6><i class="bi bi-gear text-primary me-2"></i>Serviços Disponíveis</h6>
+                <div class="store-services">
+                    ${store.services.map(service => `
+                        <span class="service-badge">${serviceNames[service]}</span>
+                    `).join('')}
+                </div>
+                
+                <h6 class="mt-3"><i class="bi bi-info-circle text-primary me-2"></i>Status</h6>
+                <p class="store-hours ${store.isOpen ? '' : 'closed'}">
+                    ${store.isOpen ? '🟢 Aberto hoje' : '🔴 Fechado hoje'}
+                </p>
+            </div>
+        </div>
+    `;
+    
+    // Update get directions button
+    document.getElementById('getDirectionsBtn').onclick = () => getDirections(store.id);
+}
+
+// Show toast notification
+function showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `alert alert-${type === 'error' ? 'danger' : type === 'success' ? 'success' : 'info'} position-fixed`;
+    toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    toast.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+    `;
+    
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.remove();
+        }
+    }, 3000);
+}
+
+// Initialize when component is loaded
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeStoreLocator);
+} else {
+    initializeStoreLocator();
+}
+</script>

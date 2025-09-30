@@ -1,0 +1,452 @@
+<!-- 
+  Componente Reutilizável: Image Gallery
+  Galeria de imagens com miniaturas e lightbox simples
+-->
+
+<div class="image-gallery" 
+     data-gallery-id="{{galleryId}}" 
+     role="region" 
+     aria-label="Galeria de imagens de {{productName}}">
+  
+  <!-- Imagem Principal -->
+  <div class="gallery-main" role="img" aria-label="Imagem principal">
+    <figure class="main-image-container">
+      <img src="{{mainImage}}" 
+           alt="{{productName}}" 
+           class="main-image" 
+           id="main-image-{{galleryId}}"
+           loading="lazy"
+           data-zoom="true">
+      
+      <!-- Controles de Navegação -->
+      <div class="gallery-controls" role="group" aria-label="Controles da galeria">
+        <button type="button" 
+                class="btn btn-gallery-nav btn-prev" 
+                data-direction="prev"
+                aria-label="Imagem anterior"
+                title="Anterior">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        
+        <button type="button" 
+                class="btn btn-gallery-nav btn-next" 
+                data-direction="next"
+                aria-label="Próxima imagem"
+                title="Próxima">
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      {{/if}}
+      
+      <!-- Botão de Zoom/Lightbox -->
+      <button type="button" 
+              class="btn btn-zoom" 
+              data-action="open-lightbox"
+              aria-label="Ampliar imagem"
+              title="Clique para ampliar">
+        <i class="bi bi-zoom-in" aria-hidden="true"></i>
+      </button>
+      
+      <!-- Indicador de Posição -->
+      {{#if (gt images.length 1)}}
+      <div class="gallery-indicator" 
+           role="status" 
+           aria-live="polite"
+           aria-label="Posição na galeria">
+        <span class="current-index">1</span> / <span class="total-images">{{images.length}}</span>
+      </div>
+      {{/if}}
+    </figure>
+  </div>
+  
+  <!-- Miniaturas -->
+  {{#if (gt images.length 1)}}
+  <div class="gallery-thumbnails" 
+       role="tablist" 
+       aria-label="Miniaturas das imagens">
+    <div class="thumbnails-container">
+      {{#each images}}
+      <button type="button" 
+              class="thumbnail-btn{{#if @first}} active{{/if}}" 
+              data-index="{{@index}}"
+              role="tab"
+              aria-selected="{{#if @first}}true{{else}}false{{/if}}"
+              aria-controls="main-image-{{../galleryId}}"
+              aria-label="Ver imagem {{add @index 1}} de {{../images.length}}"
+              title="{{alt}}">
+        <img src="{{url}}" 
+             alt="{{alt}}" 
+             class="thumbnail-image"
+             loading="lazy">
+      </button>
+      {{/each}}
+    </div>
+    
+    <!-- Controles de Scroll das Miniaturas -->
+    <button type="button" 
+            class="btn btn-thumbnail-scroll btn-scroll-left" 
+            data-direction="left"
+            aria-label="Rolar miniaturas para esquerda"
+            title="Anterior">
+      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+    </button>
+    
+    <button type="button" 
+            class="btn btn-thumbnail-scroll btn-scroll-right" 
+            data-direction="right"
+            aria-label="Rolar miniaturas para direita"
+            title="Próxima">
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  {{/if}}
+</div>
+
+<!-- Modal Lightbox -->
+<div class="lightbox-modal" 
+     id="lightbox-{{galleryId}}" 
+     role="dialog" 
+     aria-modal="true" 
+     aria-labelledby="lightbox-title-{{galleryId}}"
+     aria-hidden="true"
+     tabindex="-1">
+  
+  <div class="lightbox-overlay" data-action="close-lightbox"></div>
+  
+  <div class="lightbox-container">
+    <!-- Cabeçalho do Lightbox -->
+    <header class="lightbox-header">
+      <h2 class="lightbox-title" id="lightbox-title-{{galleryId}}">
+        {{productName}} - Galeria de Imagens
+      </h2>
+      
+      <button type="button" 
+              class="btn btn-close-lightbox" 
+              data-action="close-lightbox"
+              aria-label="Fechar galeria"
+              title="Fechar (Esc)">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </header>
+    
+    <!-- Conteúdo do Lightbox -->
+    <div class="lightbox-content">
+      <figure class="lightbox-figure">
+        <img src="" 
+             alt="" 
+             class="lightbox-image" 
+             id="lightbox-image-{{galleryId}}">
+        
+        <figcaption class="lightbox-caption" 
+                    id="lightbox-caption-{{galleryId}}">
+        </figcaption>
+      </figure>
+      
+      <!-- Controles de Navegação do Lightbox -->
+      {{#if (gt images.length 1)}}
+      <div class="lightbox-controls" role="group" aria-label="Controles de navegação">
+        <button type="button" 
+                class="btn btn-lightbox-nav btn-lightbox-prev" 
+                data-direction="prev"
+                aria-label="Imagem anterior"
+                title="Anterior (←)">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+        
+        <button type="button" 
+                class="btn btn-lightbox-nav btn-lightbox-next" 
+                data-direction="next"
+                aria-label="Próxima imagem"
+                title="Próxima (→)">
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      
+      <!-- Indicador de Posição do Lightbox -->
+      <div class="lightbox-indicator" 
+           role="status" 
+           aria-live="polite">
+        <span class="lightbox-current">1</span> / <span class="lightbox-total">{{images.length}}</span>
+      </div>
+      {{/if}}
+    </div>
+    
+    <!-- Miniaturas do Lightbox -->
+    {{#if (gt images.length 3)}}
+    <div class="lightbox-thumbnails" 
+         role="tablist" 
+         aria-label="Navegação rápida">
+      <div class="lightbox-thumbnails-container">
+        {{#each images}}
+        <button type="button" 
+                class="lightbox-thumbnail-btn{{#if @first}} active{{/if}}" 
+                data-index="{{@index}}"
+                role="tab"
+                aria-selected="{{#if @first}}true{{else}}false{{/if}}"
+                aria-label="Ir para imagem {{add @index 1}}"
+                title="{{alt}}">
+          <img src="{{url}}" 
+               alt="{{alt}}" 
+               class="lightbox-thumbnail-image"
+               loading="lazy">
+        </button>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+    
+    <!-- Informações Adicionais -->
+    <div class="lightbox-info" role="complementary">
+      <p class="lightbox-help">
+        <kbd>←</kbd> <kbd>→</kbd> Navegar | 
+        <kbd>Esc</kbd> Fechar | 
+        <kbd>Space</kbd> Próxima
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Estilos CSS Inline para Funcionalidade Básica -->
+<style>
+/* Estilos básicos para funcionalidade - podem ser movidos para CSS externo */
+.image-gallery {
+  position: relative;
+  max-width: 100%;
+}
+
+.gallery-main {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.main-image-container {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f8f9fa;
+}
+
+.main-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.main-image:hover {
+  transform: scale(1.02);
+}
+
+.gallery-controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.btn-gallery-nav {
+  pointer-events: all;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.gallery-main:hover .btn-gallery-nav {
+  opacity: 1;
+}
+
+.btn-gallery-nav:hover {
+  background: rgba(0,0,0,0.8);
+  transform: scale(1.1);
+}
+
+.btn-zoom {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.gallery-main:hover .btn-zoom {
+  opacity: 1;
+}
+
+.gallery-indicator {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.gallery-thumbnails {
+  position: relative;
+  overflow: hidden;
+}
+
+.thumbnails-container {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0.5rem 0;
+}
+
+.thumbnail-btn {
+  flex-shrink: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 0;
+  background: none;
+  transition: all 0.3s ease;
+}
+
+.thumbnail-btn.active {
+  border-color: var(--bs-primary, #0d6efd);
+}
+
+.thumbnail-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.lightbox-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: none;
+  background: rgba(0,0,0,0.9);
+}
+
+.lightbox-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.lightbox-container {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.lightbox-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.lightbox-controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: 0 1rem;
+}
+
+.btn-lightbox-nav {
+  pointer-events: all;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-indicator {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.7);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+}
+
+.lightbox-info {
+  padding: 1rem;
+  text-align: center;
+  background: #f8f9fa;
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+@media (max-width: 768px) {
+  .lightbox-container {
+    max-width: 95vw;
+    max-height: 95vh;
+  }
+  
+  .thumbnail-image {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .btn-gallery-nav,
+  .btn-lightbox-nav {
+    width: 35px;
+    height: 35px;
+  }
+}
+</style>

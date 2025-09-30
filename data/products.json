@@ -1,0 +1,335 @@
+[
+  {
+    "id": 1,
+    "name": "Vestido Floral Verão",
+    "description": "Vestido leve e confortável com estampa floral, perfeito para o verão",
+    "price": 89.90,
+    "originalPrice": 129.90,
+    "category": "feminino",
+    "image": "https://picsum.photos/400/500?random=1",
+    "images": [
+      "https://picsum.photos/400/500?random=1",
+      "https://picsum.photos/400/500?random=11",
+      "https://picsum.photos/400/500?random=21"
+    ],
+    "sizes": ["P", "M", "G", "GG"],
+    "colors": ["azul", "rosa", "branco"],
+    "inStock": true,
+    "features": ["Tecido leve", "Estampa exclusiva", "Modelagem moderna"],
+    "specifications": {
+      "Material": "100% Algodão",
+      "Lavagem": "Máquina até 30°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Camisa Social Masculina",
+    "description": "Camisa social clássica em algodão, ideal para trabalho e eventos",
+    "price": 79.90,
+    "originalPrice": 79.90,
+    "category": "masculino",
+    "image": "https://picsum.photos/400/500?random=2",
+    "images": [
+      "https://picsum.photos/400/500?random=2",
+      "https://picsum.photos/400/500?random=12",
+      "https://picsum.photos/400/500?random=22"
+    ],
+    "sizes": ["P", "M", "G", "GG"],
+    "colors": ["branco", "azul", "preto"],
+    "inStock": true,
+    "features": ["Corte slim", "Algodão premium", "Fácil de passar"],
+    "specifications": {
+      "Material": "100% Algodão",
+      "Lavagem": "Máquina até 40°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Jeans Skinny Feminino",
+    "description": "Calça jeans skinny com elastano para maior conforto e mobilidade",
+    "price": 119.90,
+    "originalPrice": 159.90,
+    "category": "feminino",
+    "image": "https://picsum.photos/400/500?random=3",
+    "images": [
+      "https://picsum.photos/400/500?random=3",
+      "https://picsum.photos/400/500?random=13",
+      "https://picsum.photos/400/500?random=23"
+    ],
+    "sizes": ["36", "38", "40", "42", "44"],
+    "colors": ["azul", "preto", "cinza"],
+    "inStock": true,
+    "features": ["Com elastano", "Modelagem skinny", "Lavagem especial"],
+    "specifications": {
+      "Material": "98% Algodão, 2% Elastano",
+      "Lavagem": "Máquina até 30°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Camiseta Básica Masculina",
+    "description": "Camiseta básica em algodão, essencial no guarda-roupa masculino",
+    "price": 29.90,
+    "category": "masculino",
+    "image": "https://picsum.photos/400/500?random=4",
+    "images": [
+      "https://picsum.photos/400/500?random=4",
+      "https://picsum.photos/400/500?random=14",
+      "https://picsum.photos/400/500?random=24"
+    ],
+    "sizes": ["P", "M", "G", "GG"],
+    "colors": ["branco", "preto", "cinza", "azul"],
+    "inStock": true,
+    "features": ["100% algodão", "Gola redonda", "Corte regular"],
+    "specifications": {
+      "Material": "100% Algodão",
+      "Lavagem": "Máquina até 40°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Vestido Infantil Princesa",
+    "description": "Vestido infantil com detalhes em renda e laço, perfeito para festas",
+    "price": 69.90,
+    "category": "infantil",
+    "image": "https://picsum.photos/400/500?random=5",
+    "images": [
+      "https://picsum.photos/400/500?random=5",
+      "https://picsum.photos/400/500?random=15",
+      "https://picsum.photos/400/500?random=25"
+    ],
+    "sizes": ["2", "4", "6", "8", "10"],
+    "colors": ["rosa", "azul", "branco"],
+    "inStock": true,
+    "features": ["Detalhes em renda", "Laço removível", "Forro interno"],
+    "specifications": {
+      "Material": "100% Poliéster",
+      "Lavagem": "Máquina até 30°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Blazer Feminino Elegante",
+    "description": "Blazer feminino estruturado, ideal para looks profissionais",
+    "price": 149.90,
+    "originalPrice": 199.90,
+    "category": "feminino",
+    "image": "https://picsum.photos/400/500?random=6",
+    "images": [
+      "https://picsum.photos/400/500?random=6",
+      "https://picsum.photos/400/500?random=16",
+      "https://picsum.photos/400/500?random=26"
+    ],
+    "sizes": ["P", "M", "G", "GG"],
+    "colors": ["preto", "azul", "cinza"],
+    "inStock": true,
+    "features": ["Corte estruturado", "Botões dourados", "Forro interno"],
+    "specifications": {
+      "Material": "65% Poliéster, 35% Viscose",
+      "Lavagem": "Lavagem a seco",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Shorts Jeans Masculino",
+    "description": "Shorts jeans masculino com lavagem moderna e corte confortável",
+    "price": 59.90,
+    "category": "masculino",
+    "image": "https://picsum.photos/400/500?random=7",
+    "images": [
+      "https://picsum.photos/400/500?random=7",
+      "https://picsum.photos/400/500?random=17",
+      "https://picsum.photos/400/500?random=27"
+    ],
+    "sizes": ["P", "M", "G", "GG"],
+    "colors": ["azul", "preto"],
+    "inStock": true,
+    "features": ["Lavagem moderna", "5 bolsos", "Corte regular"],
+    "specifications": {
+      "Material": "100% Algodão",
+      "Lavagem": "Máquina até 30°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Bolsa Feminina Couro",
+    "description": "Bolsa feminina em couro sintético com alça ajustável",
+    "price": 89.90,
+    "category": "acessorios",
+    "image": "https://picsum.photos/400/500?random=8",
+    "images": [
+      "https://picsum.photos/400/500?random=8",
+      "https://picsum.photos/400/500?random=18",
+      "https://picsum.photos/400/500?random=28"
+    ],
+    "colors": ["preto", "marrom", "bege"],
+    "inStock": true,
+    "features": ["Couro sintético", "Alça ajustável", "Compartimentos internos"],
+    "specifications": {
+      "Material": "Couro Sintético",
+      "Dimensões": "30x25x10cm",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Conjunto Infantil Menino",
+    "description": "Conjunto infantil com camiseta e bermuda, ideal para o dia a dia",
+    "price": 49.90,
+    "category": "infantil",
+    "image": "https://picsum.photos/400/500?random=9",
+    "images": [
+      "https://picsum.photos/400/500?random=9",
+      "https://picsum.photos/400/500?random=19",
+      "https://picsum.photos/400/500?random=29"
+    ],
+    "sizes": ["2", "4", "6", "8", "10"],
+    "colors": ["azul", "verde", "vermelho"],
+    "inStock": true,
+    "features": ["Conjunto completo", "Tecido macio", "Estampa divertida"],
+    "specifications": {
+      "Material": "100% Algodão",
+      "Lavagem": "Máquina até 40°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 10,
+    "name": "Saia Midi Plissada",
+    "description": "Saia midi plissada elegante, versátil para diversas ocasiões",
+    "price": 79.90,
+    "category": "feminino",
+    "image": "https://picsum.photos/400/500?random=10",
+    "images": [
+      "https://picsum.photos/400/500?random=10",
+      "https://picsum.photos/400/500?random=20",
+      "https://picsum.photos/400/500?random=30"
+    ],
+    "sizes": ["P", "M", "G", "GG"],
+    "colors": ["preto", "azul", "vinho"],
+    "inStock": true,
+    "features": ["Plissado permanente", "Cintura alta", "Forro interno"],
+    "specifications": {
+      "Material": "100% Poliéster",
+      "Lavagem": "Máquina até 30°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Polo Masculina Premium",
+    "description": "Camisa polo masculina em piquet premium com bordado",
+    "price": 69.90,
+    "category": "masculino",
+    "image": "https://picsum.photos/400/500?random=31",
+    "images": [
+      "https://picsum.photos/400/500?random=31",
+      "https://picsum.photos/400/500?random=32",
+      "https://picsum.photos/400/500?random=33"
+    ],
+    "sizes": ["P", "M", "G", "GG"],
+    "colors": ["branco", "azul", "preto", "verde"],
+    "inStock": true,
+    "features": ["Piquet premium", "Bordado exclusivo", "Gola estruturada"],
+    "specifications": {
+      "Material": "100% Algodão Piquet",
+      "Lavagem": "Máquina até 40°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 12,
+    "name": "Tênis Casual Unissex",
+    "description": "Tênis casual confortável para uso diário, disponível em várias cores",
+    "price": 129.90,
+    "originalPrice": 179.90,
+    "category": "acessorios",
+    "image": "https://picsum.photos/400/500?random=34",
+    "images": [
+      "https://picsum.photos/400/500?random=34",
+      "https://picsum.photos/400/500?random=35",
+      "https://picsum.photos/400/500?random=36"
+    ],
+    "sizes": ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44"],
+    "colors": ["branco", "preto", "azul"],
+    "inStock": true,
+    "features": ["Solado antiderrapante", "Palmilha acolchoada", "Material respirável"],
+    "specifications": {
+      "Material": "Sintético e Tecido",
+      "Solado": "Borracha",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Blusa Feminina Manga Longa",
+    "description": "Blusa feminina em malha com manga longa, ideal para meia estação",
+    "price": 59.90,
+    "category": "feminino",
+    "image": "https://picsum.photos/400/500?random=37",
+    "images": [
+      "https://picsum.photos/400/500?random=37",
+      "https://picsum.photos/400/500?random=38",
+      "https://picsum.photos/400/500?random=39"
+    ],
+    "sizes": ["P", "M", "G", "GG"],
+    "colors": ["branco", "preto", "rosa", "azul"],
+    "inStock": true,
+    "features": ["Malha macia", "Gola redonda", "Corte regular"],
+    "specifications": {
+      "Material": "95% Viscose, 5% Elastano",
+      "Lavagem": "Máquina até 30°C",
+      "Origem": "Brasil"
+    }
+  },
+  {
+    "id": 14,
+    "name": "Relógio Digital Esportivo",
+    "description": "Relógio digital resistente à água, ideal para atividades esportivas",
+    "price": 99.90,
+    "category": "acessorios",
+    "image": "https://picsum.photos/400/500?random=40",
+    "images": [
+      "https://picsum.photos/400/500?random=40",
+      "https://picsum.photos/400/500?random=41",
+      "https://picsum.photos/400/500?random=42"
+    ],
+    "colors": ["preto", "azul", "verde"],
+    "inStock": true,
+    "features": ["Resistente à água", "Cronômetro", "Alarme"],
+    "specifications": {
+      "Material": "Plástico ABS",
+      "Resistência": "50m",
+      "Bateria": "CR2032"
+    }
+  },
+  {
+    "id": 15,
+    "name": "Macacão Infantil Menina",
+    "description": "Macacão infantil em jeans com bordados delicados",
+    "price": 79.90,
+    "category": "infantil",
+    "image": "https://picsum.photos/400/500?random=43",
+    "images": [
+      "https://picsum.photos/400/500?random=43",
+      "https://picsum.photos/400/500?random=44",
+      "https://picsum.photos/400/500?random=45"
+    ],
+    "sizes": ["2", "4", "6", "8", "10"],
+    "colors": ["azul", "rosa"],
+    "inStock": true,
+    "features": ["Bordados delicados", "Alças ajustáveis", "Bolsos funcionais"],
+    "specifications": {
+      "Material": "100% Algodão",
+      "Lavagem": "Máquina até 30°C",
+      "Origem": "Brasil"
+    }
+  }
+]

@@ -1,0 +1,91 @@
+<!-- Premium Cart Sidebar Component -->
+<aside id="premium-cart" class="pcart" aria-hidden="true" aria-labelledby="pcart-title" role="dialog">
+  <div class="pcart__overlay" data-pcart-close></div>
+  <div class="pcart__panel" role="document">
+    <header class="pcart__header">
+      <h2 id="pcart-title" class="pcart__title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="m1 1 4 4 2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        Carrinho
+      </h2>
+      <div class="pcart__badge" id="pcart-count">0</div>
+      <button class="pcart__close" aria-label="Fechar carrinho" data-pcart-close>
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <section class="pcart__body" aria-live="polite">
+      <div id="pcart-items" class="pcart__items" tabindex="0">
+        <!-- Items render here -->
+      </div>
+
+      <div class="pcart__tools">
+        <div class="pcart__coupon">
+          <label for="pcart-coupon" class="pcart__label">Cupom de desconto</label>
+          <div class="pcart__inputgroup">
+            <input type="text" id="pcart-coupon" class="pcart__input" placeholder="Digite seu cupom" autocomplete="off" />
+            <button class="pcart__btn pcart__btn--ghost" id="pcart-apply-coupon">Aplicar</button>
+          </div>
+          <small class="pcart__hint">Ex.: BEMVINDO10 • FRETE20 • SAVE25</small>
+        </div>
+
+        <div class="pcart__shipping">
+          <label for="pcart-zip" class="pcart__label">Calcular frete</label>
+          <div class="pcart__inputgroup">
+            <input type="text" id="pcart-zip" class="pcart__input" placeholder="CEP (somente números)" inputmode="numeric" />
+            <button class="pcart__btn pcart__btn--ghost" id="pcart-calc-ship">Calcular</button>
+          </div>
+          <small class="pcart__hint">Frete grátis acima de R$ 199,00</small>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pcart__footer">
+      <div class="pcart__summary">
+        <div class="pcart__row">
+          <span>Subtotal</span>
+          <strong id="pcart-subtotal">R$ 0,00</strong>
+        </div>
+        <div class="pcart__row">
+          <span>Frete</span>
+          <strong id="pcart-shipping">R$ 0,00</strong>
+        </div>
+        <div class="pcart__row pcart__row--discount" id="pcart-discount-row" hidden>
+          <span>Descontos</span>
+          <strong id="pcart-discount">- R$ 0,00</strong>
+        </div>
+        <div class="pcart__divider"></div>
+        <div class="pcart__row pcart__row--total">
+          <span>Total</span>
+          <strong id="pcart-total">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div class="pcart__actions">
+        <button class="pcart__btn pcart__btn--secondary" id="pcart-continue">Continuar comprando</button>
+        <button class="pcart__btn pcart__btn--primary" id="pcart-checkout">
+          Finalizar compra
+        </button>
+      </div>
+    </footer>
+  </div>
+</aside>
+
+<!-- Empty state template -->
+<template id="pcart-empty-template">
+  <div class="pcart-empty">
+    <div class="pcart-empty__icon" aria-hidden="true">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="m1 1 4 4 2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+    </div>
+    <h3 class="pcart-empty__title">Seu carrinho está vazio</h3>
+    <p class="pcart-empty__text">Explore nossos produtos e encontre algo incrível.</p>
+    <a href="products.html" class="pcart__btn pcart__btn--ghost">Continuar comprando</a>
+  </div>
+</template>

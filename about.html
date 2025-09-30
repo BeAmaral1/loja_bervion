@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre a ModaStyle | Nossa História e Valores</title>
+    <meta name="description" content="Conheça a história da ModaStyle, nossos valores e equipe. Desde 2020 oferecendo moda de qualidade com design moderno e preços justos.">
+    <meta name="keywords" content="sobre ModaStyle, história, valores, equipe, moda online, qualidade, sustentabilidade">
+    <meta name="author" content="ModaStyle">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Sobre a ModaStyle | Nossa História e Valores">
+    <meta property="og:description" content="Conheça a história da ModaStyle, nossos valores e equipe. Moda de qualidade desde 2020.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://modastyle.com/about.html">
+    <meta property="og:image" content="https://modastyle.com/assets/images/about-hero.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sobre a ModaStyle | Nossa História e Valores">
+    <meta name="twitter:description" content="Conheça a história da ModaStyle, nossos valores e equipe. Moda de qualidade desde 2020.">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://modastyle.com/about.html">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ModaStyle",
+      "url": "https://modastyle.com",
+      "logo": "https://modastyle.com/assets/images/logo.png",
+      "description": "Loja de roupas online com as melhores tendências da moda",
+      "foundingDate": "2020",
+      "founder": {
+        "@type": "Person",
+        "name": "Ana Silva"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua das Flores, 123",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "postalCode": "01234-567",
+        "addressCountry": "BR"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+55-11-1234-5678",
+        "contactType": "customer service",
+        "email": "contato@modastyle.com"
+      },
+      "sameAs": [
+        "https://facebook.com/modastyle",
+        "https://instagram.com/modastyle"
+      ]
+    }
+    </script>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+      <!-- Navigation -->
+      <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top" id="mainNavbar" role="navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html" aria-label="ModaStyle Home">
+                <i class="bi bi-shop me-2"></i>ModaStyle
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Navigation Links -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Categorias
+                        </a>
+                        <ul class="dropdown-menu shadow border-0">
+                            <li><a class="dropdown-item" href="products.html?category=feminino">Feminino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=masculino">Masculino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=infantil">Infantil</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=acessorios">Acessórios</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="products.html?sale=true">Promoções</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contato</a>
+                    </li>
+                </ul>
+                
+                <!-- Action Buttons -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Search (hidden on mobile, shown on larger screens) -->
+                    <div class="search-container position-relative d-none d-lg-block me-3">
+                        <form class="d-flex" role="search" id="searchForm">
+                            <input class="form-control search-input" type="search" placeholder="Buscar..." 
+                                   aria-label="Buscar produtos" id="searchInput" autocomplete="off">
+                            <button class="btn btn-outline-primary search-btn" type="submit" aria-label="Buscar">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                        <div class="search-results position-absolute w-100 bg-white shadow-lg rounded-bottom border-top-0 d-none" id="searchResults">
+                            <!-- Search results will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile search button -->
+                    <button class="btn btn-outline-primary btn-icon d-lg-none me-2" type="button" 
+                            data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Buscar">
+                        <i class="bi bi-search"></i>
+                    </button>
+                    
+                    <!-- User actions -->
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-icon" aria-label="Login" title="Entrar">
+                            <i class="bi bi-person"></i>
+                        </a>
+                        
+                        <button class="btn btn-outline-danger btn-icon" id="wishlistToggle" aria-label="Lista de desejos" title="Favoritos">
+                            <i class="bi bi-heart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" 
+                                  id="wishlistCount">0</span>
+                        </button>
+                        
+                        <button class="btn btn-primary position-relative btn-icon" id="cartToggle" aria-label="Carrinho de compras" title="Carrinho" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+                            <i class="bi bi-bag"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                                  id="cartCount">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-top">
+            <div class="modal-content border-0 rounded-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title" id="searchModalLabel">Buscar Produtos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <form class="d-flex" role="search" id="mobileSearchForm">
+                        <input class="form-control me-2" type="search" placeholder="Digite o que você procura..." 
+                               aria-label="Buscar produtos" id="mobileSearchInput" autocomplete="off">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="text-center mb-5">
+                <h1 class="display-4 fw-bold mb-4">Sobre a ModaStyle</h1>
+                <p class="lead text-muted">Sua loja de roupas online com as melhores tendências da moda</p>
+            </section>
+
+            <!-- About Content -->
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <img src="https://picsum.photos/600/400?random=10" alt="Nossa História" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="h3 fw-bold mb-3">Nossa História</h2>
+                    <p class="text-muted mb-4">
+                        Fundada em 2020, a ModaStyle nasceu com o objetivo de democratizar a moda e tornar as últimas tendências 
+                        acessíveis a todos. Começamos como uma pequena loja online e hoje somos uma das principais referências 
+                        em moda no Brasil.
+                    </p>
+                    <p class="text-muted">
+                        Nossa missão é oferecer roupas de qualidade, com design moderno e preços justos, sempre priorizando 
+                        a satisfação dos nossos clientes e a sustentabilidade em nossos processos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Values Section -->
+            <section class="py-5 bg-light rounded mb-5">
+                <div class="container">
+                    <h2 class="text-center mb-5">Nossos Valores</h2>
+                    <div class="row g-4">
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-heart-fill text-primary display-4"></i>
+                            </div>
+                            <h5 class="fw-bold">Paixão pela Moda</h5>
+                            <p class="text-muted">Vivemos e respiramos moda, sempre buscando as últimas tendências para você.</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-shield-check text-primary display-4"></i>
+                            </div>
+                            <h5 class="fw-bold">Qualidade Garantida</h5>
+                            <p class="text-muted">Todos os nossos produtos passam por rigoroso controle de qualidade.</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <i class="bi bi-people-fill text-primary display-4"></i>
+                            </div>
+                            <h5 class="fw-bold">Foco no Cliente</h5>
+                            <p class="text-muted">Sua satisfação é nossa prioridade. Estamos sempre aqui para ajudar.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Section -->
+            <section class="mb-5">
+                <h2 class="text-center mb-5">Nossa Equipe</h2>
+                <div class="row g-4">
+                    <div class="col-md-4 text-center">
+                        <img src="https://picsum.photos/200/200?random=11" alt="Ana Silva" 
+                             class="rounded-circle mb-3" width="150" height="150">
+                        <h5 class="fw-bold">Ana Silva</h5>
+                        <p class="text-muted">CEO & Fundadora</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <img src="https://picsum.photos/200/200?random=12" alt="Carlos Santos" 
+                             class="rounded-circle mb-3" width="150" height="150">
+                        <h5 class="fw-bold">Carlos Santos</h5>
+                        <p class="text-muted">Diretor de Design</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <img src="https://picsum.photos/200/200?random=13" alt="Maria Oliveira" 
+                             class="rounded-circle mb-3" width="150" height="150">
+                        <h5 class="fw-bold">Maria Oliveira</h5>
+                        <p class="text-muted">Gerente de Vendas</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics -->
+            <section class="py-5 bg-primary text-white rounded">
+                <div class="container">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h3 class="display-4 fw-bold">50K+</h3>
+                            <p>Clientes Satisfeitos</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h3 class="display-4 fw-bold">1000+</h3>
+                            <p>Produtos Disponíveis</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h3 class="display-4 fw-bold">4.8</h3>
+                            <p>Avaliação Média</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h3 class="display-4 fw-bold">24h</h3>
+                            <p>Suporte Online</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5" role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">ModaStyle</h5>
+                    <p class="text-muted">
+                        Sua loja de roupas online com as melhores tendências da moda.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-muted text-decoration-none">Sobre</a></li>
+                        <li><a href="contact.html" class="text-muted text-decoration-none">Contato</a></li>
+                        <li><a href="privacy.html" class="text-muted text-decoration-none">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center text-muted">
+                <p>&copy; 2024 ModaStyle. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Revolutionary Cart System -->
+    <link rel="stylesheet" href="assets/css/revolutionary-cart.css">
+    <script src="assets/js/revolutionary-cart.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produto - ModaStyle</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Confira os detalhes do produto na ModaStyle. Moda de qualidade com os melhores preços e entrega rápida.">
+    <meta name="keywords" content="produto, moda, roupas, ModaStyle, comprar online">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Produto - ModaStyle">
+    <meta property="og:description" content="Confira os detalhes do produto na ModaStyle. Moda de qualidade com os melhores preços.">
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="https://modastyle.com/product.html">
+    <meta property="og:image" content="https://modastyle.com/assets/images/product-default.jpg">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/premium-cart.css">
+    
+    <style>
+        /* Product Page Specific Styles */
+        
+        /* Product Gallery Fixes */
+        #productGallery {
+            min-height: 400px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        #productGallery.loading::before {
+            content: 'Carregando galeria...';
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        #productGallery .image-gallery {
+            width: 100%;
+            height: 100%;
+        }
+        
+        #productGallery .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        /* Product Badge Styles */
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            z-index: 10;
+        }
+        
+        .badge-new {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+        
+        .badge-sale {
+            background: linear-gradient(45deg, #dc3545, #fd7e14);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+        
+        /* Product Options Styles */
+        .size-option, .color-option {
+            border: 2px solid #dee2e6;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: white;
+        }
+        
+        .size-option {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .size-option.active, .color-option.active {
+            border-color: #0d6efd;
+            background-color: #0d6efd;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            position: relative;
+            border-width: 3px;
+        }
+        
+        .color-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-size: 1.2rem;
+        }
+        
+        /* Rating Stars */
+        .rating-stars {
+            color: #ffc107;
+            font-size: 1.1rem;
+        }
+        
+        .rating-stars i {
+            margin-right: 2px;
+        }
+        
+        /* Size Chart Table */
+        .size-chart-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        /* Add to Cart Animation */
+        .add-to-cart-animation {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-size: 2rem;
+        }
+        
+        /* Suggestions Section - FIXED LAYOUT */
+        .suggestions-container {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        /* Product Cards in Suggestions - ORGANIZED LAYOUT */
+        #suggestedProducts {
+            min-height: 300px;
+            position: relative;
+        }
+        
+        #suggestedProducts.loading::before {
+            content: 'Carregando produtos sugeridos...';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        /* Uniform Product Card Styling */
+        .product-card {
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            background: white;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: #0d6efd;
+        }
+        
+        .product-card .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .product-card .card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            height: calc(100% - 250px);
+        }
+        
+        .product-card .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+        
+        .product-card .card-text {
+            color: #6c757d;
+            font-size: 0.9rem;
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+        
+        .product-card .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0d6efd;
+            margin-bottom: 1rem;
+        }
+        
+        .product-card .btn {
+            margin-top: auto;
+        }
+        
+        /* Loading States */
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Error States */
+        .error-message {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        /* Responsive Design Improvements */
+        @media (max-width: 768px) {
+            .suggestions-container {
+                padding: 1.5rem 1rem;
+            }
+            
+            #productGallery {
+                min-height: 300px;
+            }
+            
+            #productGallery .main-image {
+                height: 300px;
+            }
+            
+            .product-card .card-img-top {
+                height: 200px;
+            }
+            
+            .color-option {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .size-option {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .suggestions-container {
+                padding: 1rem;
+                margin-top: 2rem;
+            }
+            
+            .product-card .card-body {
+                padding: 1rem;
+            }
+            
+            .product-card .card-title {
+                font-size: 1rem;
+            }
+            
+            .product-card .product-price {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Fix for tabs content */
+        .tab-content {
+            background: white;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        /* Breadcrumb spacing fix */
+        .breadcrumb {
+            margin-top: 80px; /* Account for fixed navbar */
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Component - Reutilizável para todas as páginas -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top" id="mainNavbar" role="navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html" aria-label="ModaStyle Home">
+                <i class="bi bi-shop me-2"></i>ModaStyle
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Navigation Links -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Categorias
+                        </a>
+                        <ul class="dropdown-menu shadow border-0">
+                            <li><a class="dropdown-item" href="products.html?category=feminino">Feminino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=masculino">Masculino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=infantil">Infantil</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=acessorios">Acessórios</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="products.html?sale=true">Promoções</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contato</a>
+                    </li>
+                </ul>
+                
+                <!-- Action Buttons -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Search (hidden on mobile, shown on larger screens) -->
+                    <div class="search-container position-relative d-none d-lg-block me-3">
+                        <form class="d-flex" role="search" id="searchForm">
+                            <input class="form-control search-input" type="search" placeholder="Buscar..." 
+                                   aria-label="Buscar produtos" id="searchInput" autocomplete="off">
+                            <button class="btn btn-outline-primary search-btn" type="submit" aria-label="Buscar">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                        <div class="search-results position-absolute w-100 bg-white shadow-lg rounded-bottom border-top-0 d-none" id="searchResults">
+                            <!-- Search results will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile search button -->
+                    <button class="btn btn-outline-primary btn-icon d-lg-none me-2" type="button" 
+                            data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Buscar">
+                        <i class="bi bi-search"></i>
+                    </button>
+                    
+                    <!-- User actions -->
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-icon" aria-label="Login" title="Entrar">
+                            <i class="bi bi-person"></i>
+                        </a>
+                        
+                        <button class="btn btn-outline-danger btn-icon" id="wishlistToggle" aria-label="Lista de desejos" title="Favoritos">
+                            <i class="bi bi-heart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                                  id="wishlistCount">0</span>
+                        </button>
+                        
+                        <button class="btn btn-primary position-relative btn-icon" id="cartToggle" aria-label="Carrinho de compras" title="Carrinho">
+                            <i class="bi bi-bag"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                                  id="cartCount">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-top">
+            <div class="modal-content border-0 rounded-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title" id="searchModalLabel">Buscar Produtos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <form class="d-flex" role="search" id="mobileSearchForm">
+                        <input class="form-control me-2" type="search" placeholder="Digite o que você procura..." 
+                               aria-label="Buscar produtos" id="mobileSearchInput" autocomplete="off">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Script para marcar o link ativo baseado na página atual
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href');
+            
+            if (href === currentPage || 
+                (currentPage === '' && href === 'index.html') ||
+                (currentPage === 'index.html' && href === 'index.html')) {
+                link.classList.add('active');
+            }
+        });
+    });
+    </script>
+    
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="bg-light py-2">
+        <div class="container">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                <li class="breadcrumb-item"><a href="products.html">Produtos</a></li>
+                <li class="breadcrumb-item active" aria-current="page" id="productBreadcrumb">Produto</li>
+            </ol>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="py-4">
+        <div class="container">
+            <div class="row" id="productDetails">
+                <!-- Product Gallery -->
+                <div class="col-lg-6 mb-4">
+                    <div class="position-relative">
+                        <!-- Product Badges -->
+                        <div class="product-badge">
+                            <span id="newBadge" class="badge badge-new d-none">NOVO</span>
+                            <span id="saleBadge" class="badge badge-sale d-none ms-2">PROMOÇÃO</span>
+                        </div>
+                        
+                        <!-- Image Gallery Component -->
+                        <div id="productGallery">
+                            <!-- Gallery will be loaded by JavaScript using components/image-gallery.html -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="col-lg-6">
+                    <div class="product-info">
+                        <!-- Product Title -->
+                        <h1 id="productName" class="h2 fw-bold mb-3"></h1>
+                        
+                        <!-- Rating -->
+                        <div class="rating-section mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="rating-stars me-2" id="productRating">
+                                    <!-- Stars will be loaded by JavaScript -->
+                                </div>
+                                <span class="text-muted" id="reviewCount">(0 avaliações)</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Section -->
+                        <div class="price-section mb-4">
+                            <div class="d-flex align-items-center">
+                                <span id="productPrice" class="h3 text-primary fw-bold me-3"></span>
+                                <span id="originalPrice" class="text-muted text-decoration-line-through h5"></span>
+                                <span id="discountPercentage" class="badge bg-danger ms-2 d-none"></span>
+                            </div>
+                        </div>
+
+                        <!-- Product Description -->
+                        <div class="product-description mb-4">
+                            <p id="productDescription" class="text-muted"></p>
+                        </div>
+
+                        <!-- Product Variations -->
+                        <div class="variations mb-4">
+                            <!-- Color Selection -->
+                            <div class="color-selection mb-3" id="colorSelectionContainer" style="display: none;">
+                                <h6 class="fw-bold mb-2">Cor: <span id="selectedColor" class="text-primary">Selecione</span></h6>
+                                <div id="colorOptions" class="d-flex gap-2 flex-wrap">
+                                    <!-- Color options will be loaded by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Size Selection -->
+                            <div class="size-selection mb-3" id="sizeSelectionContainer" style="display: none;">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h6 class="fw-bold mb-0">Tamanho: <span id="selectedSize" class="text-primary">Selecione</span></h6>
+                                    <button class="btn btn-link btn-sm p-0" data-bs-toggle="modal" data-bs-target="#sizeChartModal">
+                                        <i class="bi bi-rulers me-1"></i>Tabela de Medidas
+                                    </button>
+                                </div>
+                                <div id="sizeOptions" class="d-flex gap-2 flex-wrap">
+                                    <!-- Size options will be loaded by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Quantity Selection -->
+                            <div class="quantity-selection mb-4">
+                                <h6 class="fw-bold mb-2">Quantidade:</h6>
+                                <div class="input-group" style="width: 150px;">
+                                    <button class="btn btn-outline-secondary" type="button" id="decreaseQty" aria-label="Diminuir quantidade">
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                    <input type="number" class="form-control text-center" value="1" min="1" max="10" id="quantity" aria-label="Quantidade">
+                                    <button class="btn btn-outline-secondary" type="button" id="increaseQty" aria-label="Aumentar quantidade">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add to Cart Section -->
+                        <div class="add-to-cart mb-4">
+                            <div class="d-flex gap-2 mb-3">
+                                <button type="button" class="btn btn-primary btn-lg flex-fill" id="addToCartBtn" onclick="addToCartFromProduct()">
+                                    <i class="bi bi-bag-plus me-2"></i>Adicionar ao Carrinho
+                                </button>
+                                <button type="button" class="btn btn-success btn-lg flex-fill" onclick="buyNowFromProduct()">
+                                    <i class="bi bi-credit-card me-2"></i>Comprar Agora
+                                </button>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-danger flex-fill" id="wishlistBtn" aria-label="Adicionar aos favoritos">
+                                    <i class="bi bi-heart me-1"></i>Favoritos
+                                </button>
+                                <button class="btn btn-outline-secondary flex-fill" id="shareBtn" aria-label="Compartilhar produto">
+                                    <i class="bi bi-share me-1"></i>Compartilhar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Product Features -->
+                        <div class="product-features mb-4">
+                            <h6 class="fw-bold mb-3">Características:</h6>
+                            <ul id="productFeatures" class="list-unstyled">
+                                <!-- Features will be loaded by JavaScript -->
+                            </ul>
+                        </div>
+
+                        <!-- Shipping Info -->
+                        <div class="shipping-info bg-light p-3 rounded">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-truck me-2 text-success"></i>Informações de Entrega:
+                            </h6>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-check-circle text-success me-2"></i>
+                                <span>Frete grátis para compras acima de R$ 150</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-arrow-return-left text-info me-2"></i>
+                                <span>Troca grátis em até 30 dias</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-shield-check text-primary me-2"></i>
+                                <span>Compra 100% segura</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details Tabs -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="description-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#description" type="button" role="tab">
+                                <i class="bi bi-file-text me-1"></i>Descrição
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="specifications-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#specifications" type="button" role="tab">
+                                <i class="bi bi-list-ul me-1"></i>Especificações
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#reviews" type="button" role="tab">
+                                <i class="bi bi-star me-1"></i>Avaliações <span class="badge bg-secondary ms-1" id="reviewsTabCount">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="sizechart-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#sizechart" type="button" role="tab">
+                                <i class="bi bi-rulers me-1"></i>Tabela de Medidas
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content border-start border-end border-bottom" id="productTabsContent">
+                        <!-- Description Tab -->
+                        <div class="tab-pane fade show active" id="description" role="tabpanel">
+                            <div class="p-4">
+                                <div id="fullDescription">
+                                    <p>Descrição detalhada do produto será carregada aqui...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Specifications Tab -->
+                        <div class="tab-pane fade" id="specifications" role="tabpanel">
+                            <div class="p-4">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <tbody id="specificationsTable">
+                                            <!-- Specifications will be loaded by JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Reviews Tab -->
+                        <div class="tab-pane fade" id="reviews" role="tabpanel">
+                            <div class="p-4">
+                                <div class="reviews-section">
+                                    <!-- Reviews Summary -->
+                                    <div class="reviews-summary mb-4 p-3 bg-light rounded">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-6">
+                                                <div class="d-flex align-items-center">
+                                                    <span class="display-4 fw-bold me-3" id="averageRating">0.0</span>
+                                                    <div>
+                                                        <div class="rating-stars mb-1" id="summaryStars"></div>
+                                                        <small class="text-muted" id="totalReviews">0 avaliações</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div id="ratingBreakdown">
+                                                    <!-- Rating breakdown will be loaded by JavaScript -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Reviews List -->
+                                    <div id="reviewsList">
+                                        <!-- Reviews will be loaded by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Size Chart Tab -->
+                        <div class="tab-pane fade" id="sizechart" role="tabpanel">
+                            <div class="p-4">
+                                <div id="sizeChartContent">
+                                    <!-- Size chart will be loaded by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions Section -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="suggestions-container">
+                        <h3 class="mb-4 text-center">
+                            <i class="bi bi-heart-fill text-danger me-2"></i>Também pode gostar
+                        </h3>
+                        <div class="row g-4" id="suggestedProducts">
+                            <!-- Suggested products will be loaded by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Size Chart Modal -->
+    <div class="modal fade" id="sizeChartModal" tabindex="-1" aria-labelledby="sizeChartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="sizeChartModalLabel">
+                        <i class="bi bi-rulers me-2"></i>Tabela de Medidas
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalSizeChartContent">
+                        <!-- Size chart content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5" role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">ModaStyle</h5>
+                    <p class="text-muted">
+                        Sua loja de roupas online com as melhores tendências da moda.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-muted text-decoration-none">Sobre</a></li>
+                        <li><a href="contact.html" class="text-muted text-decoration-none">Contato</a></li>
+                        <li><a href="privacy.html" class="text-muted text-decoration-none">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center text-muted">
+                <p>&copy; 2024 ModaStyle. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Premium Cart Component + Logic (also auto-loads wishlist) -->
+    <script src="assets/js/premium-cart.js"></script>
+    
+    <!-- Product Page Logic -->
+    <script src="assets/js/product.js"></script>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Revolutionary Cart System -->
+    <link rel="stylesheet" href="assets/css/revolutionary-cart.css">
+    <script src="assets/js/revolutionary-cart.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/enhanced-product.js"></script>
+    
+    <!-- Main JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!-- 
+  Componente Reutilizável: Product Card
+  Estrutura semântica para exibição de produtos com botões de ação
+  
+  Variáveis esperadas:
+  - {{id}}: ID do produto
+  - {{name}}: Nome do produto
+  - {{description}}: Descrição do produto
+  - {{price}}: Preço atual
+  - {{originalPrice}}: Preço original (opcional)
+  - {{image}}: URL da imagem principal
+  - {{images}}: Array de imagens para galeria
+  - {{imagesJson}}: JSON string das imagens para galeria
+  - {{category}}: Categoria do produto
+  - {{colors}}: Array de cores disponíveis
+  - {{sizes}}: Array de tamanhos disponíveis
+  - {{inStock}}: Boolean indicando se está em estoque
+  - {{discount}}: Percentual de desconto (calculado)
+  - {{rating}}: Avaliação do produto (opcional)
+  - {{reviewCount}}: Número de avaliações (opcional)
+  - {{stars}}: Array de 5 booleanos para renderizar estrelas (calculado)
+-->
+
+
+<article class="product-card" 
+         data-product-id="{{id}}" 
+         itemscope 
+         itemtype="https://schema.org/Product"
+         role="article"
+         aria-labelledby="product-title-{{id}}">
+  
+  <!-- Container da Imagem do Produto -->
+  <div class="product-image-container" role="img" aria-label="{{name}}">
+    <figure class="product-image-wrapper">
+      <img src="{{image}}" 
+           alt="{{name}}" 
+           class="product-image" 
+           itemprop="image"
+           loading="lazy"
+           onerror="this.src='https://via.placeholder.com/300x300?text=Sem+Imagem'"
+           data-images="{{imagesJson}}">
+      
+      <!-- Badges de Status -->
+      <div class="product-badges" aria-live="polite">
+        {{#if discount}}
+        <span class="badge discount-badge" 
+              role="status" 
+              aria-label="Desconto de {{discount}}%">
+          -{{discount}}%
+        </span>
+        {{/if}}
+        
+        {{#unless inStock}}
+        <span class="badge stock-badge out-of-stock" 
+              role="status" 
+              aria-label="Produto esgotado">
+          Esgotado
+        </span>
+        {{else}}
+        <span class="badge stock-badge in-stock" 
+              role="status" 
+              aria-label="Produto em estoque">
+          Em Estoque
+        </span>
+        {{/unless}}
+      </div>
+      
+      <!-- Overlay com Ações Rápidas -->
+      <div class="product-overlay" role="group" aria-label="Ações do produto">
+        <button type="button" 
+                class="btn btn-outline-light btn-sm quick-view-btn" 
+                data-product-id="{{id}}"
+                aria-label="Visualização rápida de {{name}}"
+                title="Visualização rápida">
+          <i class="bi bi-eye" aria-hidden="true"></i>
+          <span class="visually-hidden">Ver detalhes</span>
+        </button>
+        
+        {{#if images}}
+        <button type="button" 
+                class="btn btn-outline-light btn-sm gallery-btn" 
+                data-product-id="{{id}}"
+                aria-label="Ver galeria de imagens de {{name}}"
+                title="Ver galeria">
+          <i class="bi bi-images" aria-hidden="true"></i>
+          <span class="visually-hidden">Galeria</span>
+        </button>
+        {{/if}}
+      </div>
+    </figure>
+  </div>
+  
+  <!-- Informações do Produto -->
+  <div class="product-info">
+    <!-- Cabeçalho do Produto -->
+    <header class="product-header">
+      <h3 class="product-title" 
+          id="product-title-{{id}}" 
+          itemprop="name">
+        {{name}}
+      </h3>
+      
+      <p class="product-category" 
+         itemprop="category">
+        {{category}}
+      </p>
+    </header>
+    
+    <!-- Descrição -->
+    <p class="product-description" 
+       itemprop="description">
+      {{description}}
+    </p>
+    
+    <!-- Avaliações (se disponível) -->
+    {{#if rating}}
+    <div class="product-rating" 
+         itemprop="aggregateRating" 
+         itemscope 
+         itemtype="https://schema.org/AggregateRating">
+      <div class="rating-stars" 
+           role="img" 
+           aria-label="Avaliação {{rating}} de 5 estrelas">
+        {{#each stars}}
+        <i class="bi bi-star{{#if this}}-fill{{/if}}" aria-hidden="true"></i>
+        {{/each}}
+      </div>
+      <span class="rating-text">
+        <span itemprop="ratingValue">{{rating}}</span>
+        {{#if reviewCount}}
+        (<span itemprop="reviewCount">{{reviewCount}}</span> avaliações)
+        {{/if}}
+      </span>
+    </div>
+    {{/if}}
+    
+    <!-- Opções de Cores -->
+    {{#if colors}}
+    <div class="product-colors" role="group" aria-label="Cores disponíveis">
+      <span class="options-label">Cores:</span>
+      <div class="color-options">
+        {{#each colors}}
+        <button type="button" 
+                class="color-option" 
+                data-color="{{this}}" 
+                data-bg-color="{{this}}"
+                aria-label="Cor {{this}}"
+                title="{{this}}">
+          <span class="visually-hidden">{{this}}</span>
+        </button>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+    
+    <!-- Opções de Tamanhos -->
+    {{#if sizes}}
+    <div class="product-sizes" role="group" aria-label="Tamanhos disponíveis">
+      <span class="options-label">Tamanhos:</span>
+      <div class="size-options">
+        {{#each sizes}}
+        <button type="button" 
+                class="size-option" 
+                data-size="{{this}}"
+                aria-label="Tamanho {{this}}"
+                title="Tamanho {{this}}">
+          {{this}}
+        </button>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+    
+    <!-- Preços -->
+    <div class="product-pricing" 
+         itemprop="offers" 
+         itemscope 
+         itemtype="https://schema.org/Offer">
+      <div class="price-container">
+        <span class="current-price" 
+              itemprop="price" 
+              content="{{price}}">
+          R$ {{price}}
+        </span>
+        
+        {{#if originalPrice}}
+        <span class="original-price" 
+              aria-label="Preço original R$ {{originalPrice}}">
+          R$ {{originalPrice}}
+        </span>
+        {{/if}}
+      </div>
+      
+      <meta itemprop="priceCurrency" content="BRL">
+      <meta itemprop="availability" 
+            content="{{#if inStock}}https://schema.org/InStock{{else}}https://schema.org/OutOfStock{{/if}}">
+    </div>
+    
+    <!-- Ações do Produto -->
+    <div class="product-actions" role="group" aria-label="Ações do produto">
+      {{#if inStock}}
+      <button type="button" 
+              class="btn btn-primary btn-add-cart" 
+              data-product-id="{{id}}"
+              aria-describedby="product-title-{{id}}"
+              data-action="add-to-cart">
+        <i class="bi bi-bag-plus" aria-hidden="true"></i>
+        Adicionar ao Carrinho
+      </button>
+      {{else}}
+      <button type="button" 
+              class="btn btn-secondary" 
+              disabled
+              aria-describedby="product-title-{{id}}">
+        <i class="bi bi-x-circle" aria-hidden="true"></i>
+        Indisponível
+      </button>
+      {{/if}}
+      
+      <button type="button" 
+              class="btn btn-outline-primary btn-wishlist" 
+              data-product-id="{{id}}"
+              aria-label="Adicionar {{name}} à lista de desejos"
+              data-action="add-to-wishlist">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+        <span class="visually-hidden">Lista de desejos</span>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Dados Estruturados Adicionais -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "{{name}}",
+    "description": "{{description}}",
+    "image": "{{image}}",
+    "category": "{{category}}",
+    "offers": {
+      "@type": "Offer",
+      "price": "{{price}}",
+      "priceCurrency": "BRL",
+      "availability": "{{#if inStock}}https://schema.org/InStock{{else}}https://schema.org/OutOfStock{{/if}}"
+    }
+    {{#if rating}}
+    ,"aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{rating}}",
+      "reviewCount": "{{reviewCount}}"
+    }
+    {{/if}}
+  }
+  </script>
+</article>

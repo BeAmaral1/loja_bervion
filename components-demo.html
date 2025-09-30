@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Componentes Reutilizáveis</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Estilos customizados -->
+    <link href="assets/css/styles.css" rel="stylesheet">
+    
+    <style>
+        .demo-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .demo-title {
+            color: #0d6efd;
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .code-example {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #0d6efd;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <header class="text-center mb-5">
+            <h1 class="display-4 text-primary">Componentes Reutilizáveis</h1>
+            <p class="lead">Demonstração do sistema modular de componentes</p>
+        </header>
+        
+        <!-- Seção 1: Product Cards -->
+        <section class="demo-section">
+            <h2 class="demo-title">
+                <i class="bi bi-card-text me-2"></i>
+                Product Cards
+            </h2>
+            
+            <p>Cartões de produto com estrutura semântica, botões de ação e acessibilidade completa.</p>
+            
+            <div class="code-example">
+                <code>
+// Renderizar um produto<br>
+const product = {<br>
+&nbsp;&nbsp;id: 1,<br>
+&nbsp;&nbsp;name: "Camiseta Premium",<br>
+&nbsp;&nbsp;price: 89.90,<br>
+&nbsp;&nbsp;originalPrice: 129.90,<br>
+&nbsp;&nbsp;image: "https://picsum.photos/300/300?random=1"<br>
+};<br><br>
+Components.insertProductCards('#product-container', [product]);
+                </code>
+            </div>
+            
+            <div id="product-container" class="row g-4 position-relative"></div>
+            
+            <div class="mt-3">
+                <button class="btn btn-primary" onclick="loadSampleProducts()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>
+                    Carregar Produtos de Exemplo
+                </button>
+                <button class="btn btn-outline-secondary ms-2" onclick="clearProducts()">
+                    <i class="bi bi-trash me-1"></i>
+                    Limpar
+                </button>
+            </div>
+        </section>
+        
+        <!-- Seção 2: Image Gallery -->
+        <section class="demo-section">
+            <h2 class="demo-title">
+                <i class="bi bi-images me-2"></i>
+                Image Gallery
+            </h2>
+            
+            <p>Galeria de imagens com miniaturas, navegação por teclado e lightbox responsivo.</p>
+            
+            <div class="code-example">
+                <code>
+// Criar galeria de imagens<br>
+const images = [<br>
+&nbsp;&nbsp;{ url: "image1.jpg", alt: "Descrição 1" },<br>
+&nbsp;&nbsp;{ url: "image2.jpg", alt: "Descrição 2" }<br>
+];<br><br>
+Components.insertImageGallery('#gallery-container', images, {<br>
+&nbsp;&nbsp;productName: "Produto Exemplo"<br>
+});
+                </code>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div id="gallery-container"></div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mt-3">
+                        <button class="btn btn-primary" onclick="loadSampleGallery()">
+                            <i class="bi bi-camera me-1"></i>
+                            Carregar Galeria
+                        </button>
+                        <button class="btn btn-outline-secondary ms-2" onclick="clearGallery()">
+                            <i class="bi bi-trash me-1"></i>
+                            Limpar
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5>Recursos da Galeria:</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Navegação por setas</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Miniaturas clicáveis</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Lightbox com zoom</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Controle por teclado</li>
+                            <li><i class="bi bi-check-circle text-success me-2"></i>Totalmente acessível</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção 3: Eventos Customizados -->
+        <section class="demo-section">
+            <h2 class="demo-title">
+                <i class="bi bi-lightning me-2"></i>
+                Eventos Customizados
+            </h2>
+            
+            <p>Os componentes emitem eventos customizados para integração com seu sistema.</p>
+            
+            <div class="code-example">
+                <code>
+// Escutar eventos dos componentes<br>
+document.addEventListener('product:addToCart', (e) => {<br>
+&nbsp;&nbsp;console.log('Produto adicionado:', e.detail.productId);<br>
+});<br><br>
+document.addEventListener('product:quickView', (e) => {<br>
+&nbsp;&nbsp;console.log('Visualização rápida:', e.detail.productId);<br>
+});
+                </code>
+            </div>
+            
+            <div id="events-log" class="mt-3 p-3 bg-dark text-light rounded" style="height: 200px; overflow-y: auto; font-family: monospace;">
+                <div class="text-muted">Log de eventos aparecerá aqui...</div>
+            </div>
+            
+            <button class="btn btn-outline-primary mt-2" onclick="clearEventLog()">
+                <i class="bi bi-trash me-1"></i>
+                Limpar Log
+            </button>
+        </section>
+        
+        <!-- Seção 4: Utilitários -->
+        <section class="demo-section">
+            <h2 class="demo-title">
+                <i class="bi bi-tools me-2"></i>
+                Utilitários Disponíveis
+            </h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Formatação</h5>
+                    <ul>
+                        <li><code>formatPrice(89.90)</code> → <span id="price-demo"></span></li>
+                        <li><code>calculateDiscount(100, 80)</code> → <span id="discount-demo"></span>%</li>
+                        <li><code>getColorHex('azul')</code> → <span id="color-demo"></span></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Sistema</h5>
+                    <ul>
+                        <li><code>generateUniqueId()</code> → <span id="id-demo"></span></li>
+                        <li><code>loadTemplate()</code> → Carrega templates HTML</li>
+                        <li><code>renderTemplate()</code> → Engine de templates</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button class="btn btn-info" onclick="updateUtilityExamples()">
+                <i class="bi bi-arrow-clockwise me-1"></i>
+                Atualizar Exemplos
+            </button>
+        </section>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/components.js"></script>
+    
+    <script>
+        // Dados de exemplo
+        const sampleProducts = [
+            {
+                id: 1,
+                name: "Camiseta Premium Masculina",
+                description: "Camiseta de algodão premium com corte moderno e acabamento diferenciado.",
+                price: 89.90,
+                originalPrice: 129.90,
+                image: "https://picsum.photos/300/300?random=1",
+                images: [
+                    "https://picsum.photos/300/300?random=1",
+                    "https://picsum.photos/300/300?random=2"
+                ],
+                category: "Roupas Masculinas",
+                colors: ["azul", "preto", "branco"],
+                sizes: ["P", "M", "G", "GG"],
+                inStock: true,
+                rating: 4.5,
+                reviewCount: 128
+            },
+            {
+                id: 2,
+                name: "Tênis Esportivo Feminino",
+                description: "Tênis confortável para atividades físicas com tecnologia de amortecimento.",
+                price: 199.90,
+                originalPrice: 249.90,
+                image: "https://picsum.photos/300/300?random=3",
+                images: [
+                    "https://picsum.photos/300/300?random=3",
+                    "https://picsum.photos/300/300?random=4",
+                    "https://picsum.photos/300/300?random=5"
+                ],
+                category: "Calçados Femininos",
+                colors: ["rosa", "branco", "cinza"],
+                sizes: ["35", "36", "37", "38", "39"],
+                inStock: true,
+                rating: 4.8,
+                reviewCount: 89
+            },
+            {
+                id: 3,
+                name: "Jaqueta de Couro",
+                description: "Jaqueta de couro sintético com design clássico e durabilidade superior.",
+                price: 299.90,
+                image: "https://picsum.photos/300/300?random=6",
+                images: [
+                    "https://picsum.photos/300/300?random=6"
+                ],
+                category: "Roupas Unissex",
+                colors: ["preto", "marrom"],
+                sizes: ["P", "M", "G"],
+                inStock: false,
+                rating: 4.2,
+                reviewCount: 45
+            }
+        ];
+        
+        const sampleImages = [
+            { url: "https://picsum.photos/600/400?random=10", alt: "Imagem principal do produto", caption: "Vista frontal" },
+            { url: "https://picsum.photos/600/400?random=11", alt: "Imagem lateral do produto", caption: "Vista lateral" },
+            { url: "https://picsum.photos/600/400?random=12", alt: "Imagem traseira do produto", caption: "Vista traseira" },
+            { url: "https://picsum.photos/600/400?random=13", alt: "Detalhes do produto", caption: "Detalhes em close" },
+            { url: "https://picsum.photos/600/400?random=14", alt: "Produto em uso", caption: "Produto sendo usado" }
+        ];
+        
+        // Funções de demonstração
+        async function loadSampleProducts() {
+            await Components.insertProductCards('#product-container', sampleProducts);
+        }
+        
+        function clearProducts() {
+            document.getElementById('product-container').innerHTML = '';
+        }
+        
+        async function loadSampleGallery() {
+            await Components.insertImageGallery('#gallery-container', sampleImages, {
+                productName: "Produto Demonstração"
+            });
+        }
+        
+        function clearGallery() {
+            document.getElementById('gallery-container').innerHTML = '';
+        }
+        
+        function clearEventLog() {
+            document.getElementById('events-log').innerHTML = '<div class="text-muted">Log de eventos aparecerá aqui...</div>';
+        }
+        
+        function updateUtilityExamples() {
+            document.getElementById('price-demo').textContent = Components.formatPrice(89.90);
+            document.getElementById('discount-demo').textContent = Components.calculateDiscount(100, 80);
+            document.getElementById('color-demo').textContent = Components.getColorHex('azul');
+            document.getElementById('id-demo').textContent = Components.generateUniqueId('demo');
+        }
+        
+        function logEvent(message) {
+            const log = document.getElementById('events-log');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.innerHTML = `<span class="text-warning">[${timestamp}]</span> ${message}`;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        // Event listeners para demonstração
+        document.addEventListener('product:addToCart', (e) => {
+            logEvent(`🛒 Produto ${e.detail.productId} adicionado ao carrinho`);
+        });
+        
+        document.addEventListener('product:addToWishlist', (e) => {
+            logEvent(`❤️ Produto ${e.detail.productId} adicionado à lista de desejos`);
+        });
+        
+        document.addEventListener('product:quickView', (e) => {
+            logEvent(`👁️ Visualização rápida do produto ${e.detail.productId}`);
+        });
+        
+        document.addEventListener('product:openGallery', (e) => {
+            logEvent(`🖼️ Galeria aberta para produto ${e.detail.productId}`);
+        });
+        
+        document.addEventListener('product:optionSelect', (e) => {
+            logEvent(`🎨 Opção selecionada: ${e.detail.type} = ${e.detail.value} (${e.detail.active ? 'ativo' : 'inativo'})`);
+        });
+        
+        // Inicializar exemplos de utilitários
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUtilityExamples();
+            
+            // Carregar produtos iniciais
+            setTimeout(loadSampleProducts, 500);
+        });
+    </script>
+</body>
+</html>

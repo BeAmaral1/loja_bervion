@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - ModaStyle | Proteção de Dados LGPD</title>
+    <meta name="description" content="Política de Privacidade da ModaStyle. Saiba como protegemos seus dados pessoais de acordo com a LGPD. Transparência e segurança em primeiro lugar.">
+    <meta name="keywords" content="política de privacidade, LGPD, proteção de dados, ModaStyle, privacidade, segurança">
+    <meta name="author" content="ModaStyle">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Política de Privacidade - ModaStyle">
+    <meta property="og:description" content="Política de Privacidade da ModaStyle. Proteção de dados pessoais de acordo com a LGPD.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://modastyle.com/privacy.html">
+    <meta property="og:image" content="https://modastyle.com/assets/images/privacy-banner.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Política de Privacidade - ModaStyle">
+    <meta name="twitter:description" content="Política de Privacidade da ModaStyle. Proteção de dados pessoais de acordo com a LGPD.">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://modastyle.com/privacy.html">
+    
+    <!-- Robots Meta -->
+    <meta name="robots" content="index, follow">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Navigation Component - Reutilizável para todas as páginas -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top" id="mainNavbar" role="navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html" aria-label="ModaStyle Home">
+                <i class="bi bi-shop me-2"></i>ModaStyle
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Navigation Links -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Categorias
+                        </a>
+                        <ul class="dropdown-menu shadow border-0">
+                            <li><a class="dropdown-item" href="products.html?category=feminino">Feminino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=masculino">Masculino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=infantil">Infantil</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=acessorios">Acessórios</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="products.html?sale=true">Promoções</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contato</a>
+                    </li>
+                </ul>
+                
+                <!-- Action Buttons -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Search (hidden on mobile, shown on larger screens) -->
+                    <div class="search-container position-relative d-none d-lg-block me-3">
+                        <form class="d-flex" role="search" id="searchForm">
+                            <input class="form-control search-input" type="search" placeholder="Buscar..." 
+                                   aria-label="Buscar produtos" id="searchInput" autocomplete="off">
+                            <button class="btn btn-outline-primary search-btn" type="submit" aria-label="Buscar">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                        <div class="search-results position-absolute w-100 bg-white shadow-lg rounded-bottom border-top-0 d-none" id="searchResults">
+                            <!-- Search results will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile search button -->
+                    <button class="btn btn-outline-primary btn-icon d-lg-none me-2" type="button" 
+                            data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Buscar">
+                        <i class="bi bi-search"></i>
+                    </button>
+                    
+                    <!-- User actions -->
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-icon" aria-label="Login" title="Entrar">
+                            <i class="bi bi-person"></i>
+                        </a>
+                        
+                        <button class="btn btn-outline-danger btn-icon" id="wishlistToggle" aria-label="Lista de desejos" title="Favoritos">
+                            <i class="bi bi-heart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" 
+                                  id="wishlistCount">0</span>
+                        </button>
+                        
+                        <button class="btn btn-primary position-relative btn-icon" id="cartToggle" aria-label="Carrinho de compras" title="Carrinho" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+                            <i class="bi bi-bag"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                                  id="cartCount">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-top">
+            <div class="modal-content border-0 rounded-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title" id="searchModalLabel">Buscar Produtos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <form class="d-flex" role="search" id="mobileSearchForm">
+                        <input class="form-control me-2" type="search" placeholder="Digite o que você procura..." 
+                               aria-label="Buscar produtos" id="mobileSearchInput" autocomplete="off">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Script para marcar o link ativo baseado na página atual
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href');
+            
+            if (href === currentPage || 
+                (currentPage === '' && href === 'index.html') ||
+                (currentPage === 'index.html' && href === 'index.html')) {
+                link.classList.add('active');
+            }
+        });
+    });
+    </script>
+
+
+    <!-- Navigation -->
+    
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="mb-4">Política de Privacidade</h1>
+                    <p class="text-muted mb-4">Última atualização: Janeiro de 2024</p>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <section class="mb-4">
+                                <h3>1. Informações Gerais</h3>
+                                <p>A ModaStyle está comprometida em proteger a privacidade e os dados pessoais de nossos usuários. Esta Política de Privacidade descreve como coletamos, usamos, armazenamos e protegemos suas informações pessoais.</p>
+                            </section>
+
+                            <section class="mb-4">
+                                <h3>2. Informações que Coletamos</h3>
+                                <h5>2.1 Informações Fornecidas por Você</h5>
+                                <ul>
+                                    <li>Nome completo</li>
+                                    <li>Endereço de e-mail</li>
+                                    <li>Número de telefone</li>
+                                    <li>Endereço de entrega</li>
+                                    <li>Informações de pagamento</li>
+                                    <li>Preferências de produtos</li>
+                                </ul>
+
+                                <h5>2.2 Informações Coletadas Automaticamente</h5>
+                                <ul>
+                                    <li>Endereço IP</li>
+                                    <li>Tipo de navegador</li>
+                                    <li>Páginas visitadas</li>
+                                    <li>Tempo de permanência no site</li>
+                                    <li>Cookies e tecnologias similares</li>
+                                </ul>
+                            </section>
+
+                            <section class="mb-4">
+                                <h3>3. Como Usamos suas Informações</h3>
+                                <p>Utilizamos suas informações pessoais para:</p>
+                                <ul>
+                                    <li>Processar e entregar seus pedidos</li>
+                                    <li>Fornecer atendimento ao cliente</li>
+                                    <li>Personalizar sua experiência de compra</li>
+                                    <li>Enviar comunicações de marketing (com seu consentimento)</li>
+                                    <li>Melhorar nossos produtos e serviços</li>
+                                    <li>Cumprir obrigações legais</li>
+                                </ul>
+                            </section>
+
+                            <section class="mb-4">
+                                <h3>4. Compartilhamento de Informações</h3>
+                                <p>Não vendemos, alugamos ou compartilhamos suas informações pessoais com terceiros, exceto:</p>
+                                <ul>
+                                    <li>Com prestadores de serviços necessários para operação do negócio</li>
+                                    <li>Para cumprir obrigações legais</li>
+                                    <li>Com seu consentimento explícito</li>
+                                    <li>Em caso de fusão, aquisição ou venda de ativos</li>
+                                </ul>
+                            </section>
+
+                            <section class="mb-4">
+                                <h3>5. Cookies</h3>
+                                <p>Utilizamos cookies para melhorar sua experiência em nosso site. Os cookies nos ajudam a:</p>
+                                <ul>
+                                    <li>Lembrar suas preferências</li>
+                                    <li>Manter você logado</li>
+                                    <li>Analisar o tráfego do site</li>
+                                    <li>Personalizar conteúdo</li>
+                                </ul>
+                                <p>Você pode desabilitar os cookies em seu navegador, mas isso pode afetar a funcionalidade do site.</p>
+                            </section>
+
+                            <section class="mb-4">
+                                <h3>6. Segurança dos Dados</h3>
+                                <p>Implementamos medidas de segurança técnicas e organizacionais para proteger suas informações pessoais contra acesso não autorizado, alteração, divulgação ou destruição.</p>
+                            </section>
+
+                            <section class="mb-4">
+                                <h3>7. Seus Direitos</h3>
+                                <p>De acordo com a LGPD, você tem os seguintes direitos:</p>
+                                <ul>
+                                    <li>Confirmação da existência de tratamento de dados</li>
+                                    <li>Acesso aos seus dados pessoais</li>
+                                    <li>Correção de dados incompletos, inexatos ou desatualizados</li>
+                                    <li>Anonimização, bloqueio ou eliminação de dados</li>
+                                    <li>Portabilidade dos dados</li>
+                                    <li>Revogação do consentimento</li>
+                                </ul>
+                            </section>
+
+                            <section class="mb-4">
+                                <h3>8. Retenção de Dados</h3>
+                                <p>Mantemos suas informações pessoais pelo tempo necessário para cumprir as finalidades descritas nesta política, salvo quando a lei exigir período maior de retenção.</p>
+                            </section>
+
+                            <section class="mb-4">
+                                <h3>9. Menores de Idade</h3>
+                                <p>Nossos serviços não são direcionados a menores de 18 anos. Não coletamos intencionalmente informações pessoais de menores sem o consentimento dos pais ou responsáveis.</p>
+                            </section>
+
+                            <section class="mb-4">
+                                <h3>10. Alterações nesta Política</h3>
+                                <p>Podemos atualizar esta Política de Privacidade periodicamente. Notificaremos sobre mudanças significativas através do nosso site ou por e-mail.</p>
+                            </section>
+
+                            <section>
+                                <h3>11. Contato</h3>
+                                <p>Para questões sobre esta Política de Privacidade ou sobre o tratamento de seus dados pessoais, entre em contato conosco:</p>
+                                <ul class="list-unstyled">
+                                    <li><strong>E-mail:</strong> privacidade@modastyle.com</li>
+                                    <li><strong>Telefone:</strong> (11) 1234-5678</li>
+                                    <li><strong>Endereço:</strong> Rua das Flores, 123, Centro, São Paulo - SP, CEP: 01234-567</li>
+                                </ul>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5" role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">ModaStyle</h5>
+                    <p class="text-muted">
+                        Sua loja de roupas online com as melhores tendências da moda.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-muted text-decoration-none">Sobre</a></li>
+                        <li><a href="contact.html" class="text-muted text-decoration-none">Contato</a></li>
+                        <li><a href="privacy.html" class="text-muted text-decoration-none">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center text-muted">
+                <p>&copy; 2024 ModaStyle. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar" aria-labelledby="cartSidebarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="cartSidebarLabel">Carrinho de Compras</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cartItems">
+                <!-- Cart items will be loaded by JavaScript -->
+            </div>
+            <div class="mt-auto">
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total: R$ <span id="cartTotal">0,00</span></strong>
+                </div>
+                <a href="checkout.html" class="btn btn-primary w-100">Finalizar Compra</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Advanced Cart JS -->
+    <script src="assets/js/cart-advanced.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModaStyle - Loja de Roupas</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/premium-cart.css">
+</head>
+<body>
+    <!-- Promo Sticky Bar -->
+    <div class="promo-bar bg-primary text-white py-2" id="promoBar" role="banner">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="promo-content d-flex align-items-center">
+                    <i class="bi bi-lightning-charge me-2"></i>
+                    <span class="fw-bold">FRETE GRÁTIS</span>
+                    <span class="ms-2 d-none d-md-inline">para compras acima de R$ 150 | Use o cupom: FRETEGRATIS</span>
+                    <span class="ms-2 d-md-none">acima de R$ 150</span>
+                </div>
+                <button class="btn-close btn-close-white" aria-label="Fechar banner promocional" id="closePromoBar"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top" id="mainNavbar" role="navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html" aria-label="ModaStyle Home">
+                <i class="bi bi-shop me-2"></i>ModaStyle
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Navigation Links -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Categorias
+                        </a>
+                        <ul class="dropdown-menu shadow border-0">
+                            <li><a class="dropdown-item" href="products.html?category=feminino">Feminino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=masculino">Masculino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=infantil">Infantil</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=acessorios">Acessórios</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="products.html?sale=true">Promoções</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contato</a>
+                    </li>
+                </ul>
+                
+                <!-- Action Buttons -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Search (hidden on mobile, shown on larger screens) -->
+                    <div class="search-container position-relative d-none d-lg-block me-3">
+                        <form class="d-flex" role="search" id="searchForm">
+                            <input class="form-control search-input" type="search" placeholder="Buscar..." 
+                                   aria-label="Buscar produtos" id="searchInput" autocomplete="off">
+                            <button class="btn btn-outline-primary search-btn" type="submit" aria-label="Buscar">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                        <div class="search-results position-absolute w-100 bg-white shadow-lg rounded-bottom border-top-0 d-none" id="searchResults">
+                            <!-- Search results will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile search button -->
+                    <button class="btn btn-outline-primary btn-icon d-lg-none me-2" type="button" 
+                            data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Buscar">
+                        <i class="bi bi-search"></i>
+                    </button>
+                    
+                    <!-- User actions -->
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-icon" aria-label="Login" title="Entrar">
+                            <i class="bi bi-person"></i>
+                        </a>
+                        
+                        <button class="btn btn-outline-danger btn-icon" id="wishlistToggle" aria-label="Lista de desejos" title="Favoritos" data-bs-toggle="offcanvas" data-bs-target="#wishlistSidebar">
+                            <i class="bi bi-heart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                                  id="wishlistCount">0</span>
+                        </button>
+                        
+                        <button class="btn btn-primary position-relative btn-icon" id="cartToggle" aria-label="Carrinho de compras" title="Carrinho">
+                            <i class="bi bi-bag"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                                  id="cartCount">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-top">
+            <div class="modal-content border-0 rounded-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title" id="searchModalLabel">Buscar Produtos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <form class="d-flex" role="search" id="mobileSearchForm">
+                        <input class="form-control me-2" type="search" placeholder="Digite o que você procura..." 
+                               aria-label="Buscar produtos" id="mobileSearchInput" autocomplete="off">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Carousel Section -->
+        <section class="hero-carousel" role="banner">
+            <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000" aria-live="polite" aria-label="Ofertas e promoções">
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Nova Coleção de Verão"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2: Liquidação de Inverno"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3: Moda Infantil"></button>
+                </div>
+
+                <!-- Carousel Inner -->
+                <div class="carousel-inner">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://picsum.photos/1920/600?random=1');">
+                            <div class="container h-100">
+                                <div class="row h-100 align-items-center">
+                                    <div class="col-lg-6 text-white">
+                                        <h1 class="display-3 fw-bold mb-4 slide-title">
+                                            Nova Coleção de Verão
+                                        </h1>
+                                        <p class="lead mb-4 slide-subtitle">
+                                            Descubra as últimas tendências da moda com até 50% de desconto
+                                        </p>
+                                        <div class="hero-buttons">
+                                            <a href="products.html?category=feminino" class="btn btn-primary btn-lg me-3">
+                                                Ver Coleção
+                                            </a>
+                                            <a href="products.html" class="btn btn-outline-light btn-lg">
+                                                Todos os Produtos
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://picsum.photos/1920/600?random=2');">
+                            <div class="container h-100">
+                                <div class="row h-100 align-items-center">
+                                    <div class="col-lg-6 text-white">
+                                        <h1 class="display-3 fw-bold mb-4 slide-title">
+                                            Liquidação de Inverno
+                                        </h1>
+                                        <p class="lead mb-4 slide-subtitle">
+                                            Últimas peças com até 70% de desconto. Aproveite!
+                                        </p>
+                                        <div class="hero-buttons">
+                                            <a href="products.html?sale=true" class="btn btn-warning btn-lg me-3">
+                                                Ver Ofertas
+                                            </a>
+                                            <a href="products.html?category=masculino" class="btn btn-outline-light btn-lg">
+                                                Moda Masculina
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="carousel-item">
+                        <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://picsum.photos/1920/600?random=3');">
+                            <div class="container h-100">
+                                <div class="row h-100 align-items-center">
+                                    <div class="col-lg-6 text-white">
+                                        <h1 class="display-3 fw-bold mb-4 slide-title">
+                                            Moda Infantil
+                                        </h1>
+                                        <p class="lead mb-4 slide-subtitle">
+                                            Roupas confortáveis e estilosas para os pequenos
+                                        </p>
+                                        <div class="hero-buttons">
+                                            <a href="products.html?category=infantil" class="btn btn-success btn-lg me-3">
+                                                Ver Infantil
+                                            </a>
+                                            <a href="products.html?category=acessorios" class="btn btn-outline-light btn-lg">
+                                                Acessórios
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Slide anterior">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Próximo slide">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Próximo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Promotional Banners -->
+        <section class="promo-banners py-5" aria-labelledby="promo-heading">
+            <div class="container">
+                <h2 id="promo-heading" class="visually-hidden">Ofertas Especiais</h2>
+                <div class="row g-4">
+                    <!-- Promo Banner 1 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="promo-card h-100 position-relative overflow-hidden rounded-3 shadow-sm">
+                            <img src="https://picsum.photos/400/300?random=10" alt="Frete Grátis" class="promo-bg">
+                            <div class="promo-overlay">
+                                <div class="promo-content text-white p-4">
+                                    <div class="promo-icon mb-3">
+                                        <i class="bi bi-truck fs-1"></i>
+                                    </div>
+                                    <h3 class="h4 fw-bold mb-2">Frete Grátis</h3>
+                                    <p class="mb-3">Para compras acima de R$ 150 em todo o Brasil</p>
+                                    <a href="products.html" class="btn btn-light btn-sm fw-bold">
+                                        Aproveitar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Promo Banner 2 -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="promo-card h-100 position-relative overflow-hidden rounded-3 shadow-sm">
+                            <img src="https://picsum.photos/400/300?random=11" alt="Primeira Compra" class="promo-bg">
+                            <div class="promo-overlay">
+                                <div class="promo-content text-white p-4">
+                                    <div class="promo-icon mb-3">
+                                        <i class="bi bi-percent fs-1"></i>
+                                    </div>
+                                    <h3 class="h4 fw-bold mb-2">15% OFF</h3>
+                                    <p class="mb-3">Na sua primeira compra. Use o cupom: BEMVINDO15</p>
+                                    <a href="login.html" class="btn btn-warning btn-sm fw-bold">
+                                        Cadastrar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Promo Banner 3 -->
+                    <div class="col-lg-4 col-md-12">
+                        <div class="promo-card h-100 position-relative overflow-hidden rounded-3 shadow-sm">
+                            <img src="https://picsum.photos/400/300?random=12" alt="Troca Grátis" class="promo-bg">
+                            <div class="promo-overlay">
+                                <div class="promo-content text-white p-4">
+                                    <div class="promo-icon mb-3">
+                                        <i class="bi bi-arrow-repeat fs-1"></i>
+                                    </div>
+                                    <h3 class="h4 fw-bold mb-2">Troca Grátis</h3>
+                                    <p class="mb-3">Até 30 dias para trocar ou devolver seu produto</p>
+                                    <a href="about.html" class="btn btn-success btn-sm fw-bold">
+                                        Saiba Mais
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="py-5" aria-labelledby="categories-heading">
+            <div class="container">
+                <h2 id="categories-heading" class="text-center mb-5">Categorias</h2>
+                <div class="row g-4">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card h-100 border-0 shadow-sm category-card">
+                            <img src="https://picsum.photos/300/200?random=2" 
+                                 class="card-img-top" alt="Roupas Femininas">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Feminino</h5>
+                                <a href="products.html?category=feminino" class="btn btn-outline-primary">
+                                    Ver Produtos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card h-100 border-0 shadow-sm category-card">
+                            <img src="https://picsum.photos/300/200?random=3" 
+                                 class="card-img-top" alt="Roupas Masculinas">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Masculino</h5>
+                                <a href="products.html?category=masculino" class="btn btn-outline-primary">
+                                    Ver Produtos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card h-100 border-0 shadow-sm category-card">
+                            <img src="https://picsum.photos/300/200?random=4" 
+                                 class="card-img-top" alt="Roupas Infantis">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Infantil</h5>
+                                <a href="products.html?category=infantil" class="btn btn-outline-primary">
+                                    Ver Produtos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card h-100 border-0 shadow-sm category-card">
+                            <img src="https://picsum.photos/300/200?random=5" 
+                                 class="card-img-top" alt="Acessórios">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Acessórios</h5>
+                                <a href="products.html?category=acessorios" class="btn btn-outline-primary">
+                                    Ver Produtos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-5 bg-light" aria-labelledby="featured-heading">
+            <div class="container">
+                <h2 id="featured-heading" class="text-center mb-5">Produtos em Destaque</h2>
+                <div class="row g-4" id="featuredProducts">
+                    <!-- Products will be loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-light py-5 mt-5" role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <h5 class="fw-bold mb-3 text-primary">
+                            <i class="bi bi-shop me-2"></i>ModaStyle
+                        </h5>
+                        <p class="text-light-muted mb-3">
+                            Sua loja de roupas online com as melhores tendências da moda. 
+                            Qualidade, estilo e preços justos em um só lugar.
+                        </p>
+                        <div class="social-links d-flex gap-3">
+                            <a href="#" class="social-link" aria-label="Facebook" title="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Instagram" title="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter" title="Twitter">
+                                <i class="bi bi-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube" title="YouTube">
+                                <i class="bi bi-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Links Úteis</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="about.html" class="footer-link">Sobre Nós</a></li>
+                        <li><a href="contact.html" class="footer-link">Contato</a></li>
+                        <li><a href="privacy.html" class="footer-link">Política de Privacidade</a></li>
+                        <li><a href="#" class="footer-link">Termos de Uso</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Categorias</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="products.html?category=feminino" class="footer-link">Moda Feminina</a></li>
+                        <li><a href="products.html?category=masculino" class="footer-link">Moda Masculina</a></li>
+                        <li><a href="products.html?category=infantil" class="footer-link">Moda Infantil</a></li>
+                        <li><a href="products.html?category=acessorios" class="footer-link">Acessórios</a></li>
+                        <li><a href="products.html" class="footer-link">Todos os Produtos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Newsletter</h6>
+                    <p class="text-light-muted mb-3">
+                        Receba nossas ofertas exclusivas e novidades em primeira mão!
+                    </p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control newsletter-input" placeholder="Seu melhor e-mail" 
+                                   aria-label="E-mail para newsletter" id="newsletterEmail" required>
+                            <button class="btn btn-primary newsletter-btn" type="submit" aria-label="Inscrever na newsletter">
+                                <i class="bi bi-send"></i>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="contact-info">
+                        <h6 class="fw-bold mb-2 text-white">Atendimento</h6>
+                        <p class="text-light-muted mb-1">
+                            <i class="bi bi-telephone me-2"></i>(11) 1234-5678
+                        </p>
+                        <p class="text-light-muted mb-1">
+                            <i class="bi bi-envelope me-2"></i>contato@modastyle.com
+                        </p>
+                        <p class="text-light-muted mb-0">
+                            <i class="bi bi-clock me-2"></i>Seg-Sex: 9h às 18h
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="footer-divider my-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-light-muted mb-0">
+                        &copy; 2024 ModaStyle. Todos os direitos reservados.
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <div class="payment-methods text-md-end">
+                        <span class="text-light-muted me-3">Formas de pagamento:</span>
+                        <i class="bi bi-credit-card text-light-muted me-2" title="Cartão de Crédito"></i>
+                        <i class="bi bi-credit-card-2-front text-light-muted me-2" title="Cartão de Débito"></i>
+                        <i class="bi bi-qr-code text-light-muted" title="PIX"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Categories Offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="categoriesOffcanvas" aria-labelledby="categoriesOffcanvasLabel">
+        <div class="offcanvas-header bg-primary text-white">
+            <h5 class="offcanvas-title" id="categoriesOffcanvasLabel">
+                <i class="bi bi-grid-3x3-gap me-2"></i>Categorias
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <!-- Featured Banner -->
+            <div class="mobile-featured p-3 bg-light border-bottom">
+                <div class="position-relative overflow-hidden rounded-3">
+                    <img src="https://picsum.photos/300/150?random=25" alt="Coleção Destaque" class="img-fluid w-100">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end" style="background: linear-gradient(transparent, rgba(0,0,0,0.7));">
+                        <div class="p-3 text-white">
+                            <h6 class="fw-bold mb-1">Nova Coleção Verão</h6>
+                            <p class="small mb-2">Até 50% OFF</p>
+                            <a href="products.html?featured=true" class="btn btn-light btn-sm">Ver Coleção</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Categories List -->
+            <div class="mobile-categories">
+                <!-- Feminino -->
+                <div class="category-section">
+                    <div class="category-header p-3 bg-white border-bottom" data-bs-toggle="collapse" data-bs-target="#femininoCollapse" aria-expanded="false">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img src="https://picsum.photos/40/40?random=21" alt="Feminino" class="rounded-circle me-3">
+                                <span class="fw-bold">Feminino</span>
+                            </div>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="collapse" id="femininoCollapse">
+                        <div class="category-links p-3 bg-light">
+                            <a href="products.html?category=feminino&sub=vestidos" class="d-block py-2 text-decoration-none">Vestidos</a>
+                            <a href="products.html?category=feminino&sub=blusas" class="d-block py-2 text-decoration-none">Blusas & Tops</a>
+                            <a href="products.html?category=feminino&sub=calcas" class="d-block py-2 text-decoration-none">Calças & Jeans</a>
+                            <a href="products.html?category=feminino&sub=saias" class="d-block py-2 text-decoration-none">Saias</a>
+                            <a href="products.html?category=feminino&sub=lingerie" class="d-block py-2 text-decoration-none">Lingerie</a>
+                            <a href="products.html?category=feminino" class="d-block py-2 text-decoration-none fw-bold text-primary">Ver Todos</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Masculino -->
+                <div class="category-section">
+                    <div class="category-header p-3 bg-white border-bottom" data-bs-toggle="collapse" data-bs-target="#masculinoCollapse" aria-expanded="false">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img src="https://picsum.photos/40/40?random=22" alt="Masculino" class="rounded-circle me-3">
+                                <span class="fw-bold">Masculino</span>
+                            </div>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="collapse" id="masculinoCollapse">
+                        <div class="category-links p-3 bg-light">
+                            <a href="products.html?category=masculino&sub=camisas" class="d-block py-2 text-decoration-none">Camisas</a>
+                            <a href="products.html?category=masculino&sub=camisetas" class="d-block py-2 text-decoration-none">Camisetas</a>
+                            <a href="products.html?category=masculino&sub=calcas" class="d-block py-2 text-decoration-none">Calças & Jeans</a>
+                            <a href="products.html?category=masculino&sub=shorts" class="d-block py-2 text-decoration-none">Shorts</a>
+                            <a href="products.html?category=masculino&sub=blazers" class="d-block py-2 text-decoration-none">Blazers</a>
+                            <a href="products.html?category=masculino" class="d-block py-2 text-decoration-none fw-bold text-primary">Ver Todos</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Infantil -->
+                <div class="category-section">
+                    <div class="category-header p-3 bg-white border-bottom" data-bs-toggle="collapse" data-bs-target="#infantilCollapse" aria-expanded="false">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img src="https://picsum.photos/40/40?random=23" alt="Infantil" class="rounded-circle me-3">
+                                <span class="fw-bold">Infantil</span>
+                            </div>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="collapse" id="infantilCollapse">
+                        <div class="category-links p-3 bg-light">
+                            <a href="products.html?category=infantil&sub=meninas" class="d-block py-2 text-decoration-none">Meninas (2-12 anos)</a>
+                            <a href="products.html?category=infantil&sub=meninos" class="d-block py-2 text-decoration-none">Meninos (2-12 anos)</a>
+                            <a href="products.html?category=infantil&sub=bebes" class="d-block py-2 text-decoration-none">Bebês (0-2 anos)</a>
+                            <a href="products.html?category=infantil&sub=conjuntos" class="d-block py-2 text-decoration-none">Conjuntos</a>
+                            <a href="products.html?category=infantil&sub=pijamas" class="d-block py-2 text-decoration-none">Pijamas</a>
+                            <a href="products.html?category=infantil" class="d-block py-2 text-decoration-none fw-bold text-primary">Ver Todos</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Acessórios -->
+                <div class="category-section">
+                    <div class="category-header p-3 bg-white border-bottom" data-bs-toggle="collapse" data-bs-target="#acessoriosCollapse" aria-expanded="false">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img src="https://picsum.photos/40/40?random=24" alt="Acessórios" class="rounded-circle me-3">
+                                <span class="fw-bold">Acessórios</span>
+                            </div>
+                            <i class="bi bi-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="collapse" id="acessoriosCollapse">
+                        <div class="category-links p-3 bg-light">
+                            <a href="products.html?category=acessorios&sub=bolsas" class="d-block py-2 text-decoration-none">Bolsas & Carteiras</a>
+                            <a href="products.html?category=acessorios&sub=calcados" class="d-block py-2 text-decoration-none">Calçados</a>
+                            <a href="products.html?category=acessorios&sub=relogios" class="d-block py-2 text-decoration-none">Relógios</a>
+                            <a href="products.html?category=acessorios&sub=joias" class="d-block py-2 text-decoration-none">Joias & Bijuterias</a>
+                            <a href="products.html?category=acessorios&sub=oculos" class="d-block py-2 text-decoration-none">Óculos</a>
+                            <a href="products.html?category=acessorios" class="d-block py-2 text-decoration-none fw-bold text-primary">Ver Todos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Filters -->
+            <div class="mobile-filters p-3 bg-light border-top">
+                <h6 class="fw-bold mb-3">Filtros Rápidos</h6>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <a href="products.html?sale=true" class="btn btn-outline-danger btn-sm w-100">
+                            <i class="bi bi-fire me-1"></i>Promoções
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="products.html?new=true" class="btn btn-outline-success btn-sm w-100">
+                            <i class="bi bi-star me-1"></i>Novidades
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="products.html?style=casual" class="btn btn-outline-primary btn-sm w-100">Casual</a>
+                    </div>
+                    <div class="col-6">
+                        <a href="products.html?style=formal" class="btn btn-outline-primary btn-sm w-100">Formal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistSidebar" aria-labelledby="wishlistSidebarLabel">
+        <div class="offcanvas-header bg-danger text-white">
+            <h5 class="offcanvas-title" id="wishlistSidebarLabel">
+                <i class="bi bi-heart-fill me-2"></i>Lista de Desejos
+                <span class="badge bg-light text-dark ms-2" id="wishlistItemCount">0</span>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body" id="wishlistItems">
+            <div class="text-center py-5">
+                <i class="bi bi-heart display-1 text-muted mb-3"></i>
+                <h5 class="text-muted mb-3">Sua lista está vazia</h5>
+                <p class="text-muted mb-4">Adicione produtos aos seus favoritos!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Revolutionary Cart System -->
+    <link rel="stylesheet" href="assets/css/revolutionary-cart.css">
+    <script src="assets/js/revolutionary-cart.js"></script>
+    
+    <!-- Premium Cart Component + Logic -->
+    <script src="assets/js/premium-cart.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/hero.js"></script>
+</body>
+</html>

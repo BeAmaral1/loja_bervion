@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - ModaStyle</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Navigation Component - Reutilizável para todas as páginas -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top" id="mainNavbar" role="navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html" aria-label="ModaStyle Home">
+                <i class="bi bi-shop me-2"></i>ModaStyle
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Navigation Links -->
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Categorias
+                        </a>
+                        <ul class="dropdown-menu shadow border-0">
+                            <li><a class="dropdown-item" href="products.html?category=feminino">Feminino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=masculino">Masculino</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=infantil">Infantil</a></li>
+                            <li><a class="dropdown-item" href="products.html?category=acessorios">Acessórios</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="products.html?sale=true">Promoções</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Produtos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Sobre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contato</a>
+                    </li>
+                </ul>
+                
+                <!-- Action Buttons -->
+                <div class="navbar-actions d-flex align-items-center">
+                    <!-- Search (hidden on mobile, shown on larger screens) -->
+                    <div class="search-container position-relative d-none d-lg-block me-3">
+                        <form class="d-flex" role="search" id="searchForm">
+                            <input class="form-control search-input" type="search" placeholder="Buscar..." 
+                                   aria-label="Buscar produtos" id="searchInput" autocomplete="off">
+                            <button class="btn btn-outline-primary search-btn" type="submit" aria-label="Buscar">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                        <div class="search-results position-absolute w-100 bg-white shadow-lg rounded-bottom border-top-0 d-none" id="searchResults">
+                            <!-- Search results will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile search button -->
+                    <button class="btn btn-outline-primary btn-icon d-lg-none me-2" type="button" 
+                            data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Buscar">
+                        <i class="bi bi-search"></i>
+                    </button>
+                    
+                    <!-- User actions -->
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="login.html" class="btn btn-outline-primary btn-icon" aria-label="Login" title="Entrar">
+                            <i class="bi bi-person"></i>
+                        </a>
+                        
+                        <button class="btn btn-outline-danger btn-icon" id="wishlistToggle" aria-label="Lista de desejos" title="Favoritos">
+                            <i class="bi bi-heart"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" 
+                                  id="wishlistCount">0</span>
+                        </button>
+                        
+                        <button class="btn btn-primary position-relative btn-icon" id="cartToggle" aria-label="Carrinho de compras" title="Carrinho" data-bs-toggle="offcanvas" data-bs-target="#cartSidebar">
+                            <i class="bi bi-bag"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                                  id="cartCount">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-top">
+            <div class="modal-content border-0 rounded-0">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title" id="searchModalLabel">Buscar Produtos</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <form class="d-flex" role="search" id="mobileSearchForm">
+                        <input class="form-control me-2" type="search" placeholder="Digite o que você procura..." 
+                               aria-label="Buscar produtos" id="mobileSearchInput" autocomplete="off">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Script para marcar o link ativo baseado na página atual
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href');
+            
+            if (href === currentPage || 
+                (currentPage === '' && href === 'index.html') ||
+                (currentPage === 'index.html' && href === 'index.html')) {
+                link.classList.add('active');
+            }
+        });
+    });
+    </script>
+
+    <!-- Mobile Filter Button -->
+    <div class="d-lg-none mb-3">
+        <div class="container">
+            <button class="btn btn-outline-primary w-100" type="button" data-bs-toggle="offcanvas" 
+                    data-bs-target="#filtersOffcanvas" aria-controls="filtersOffcanvas">
+                <i class="bi bi-funnel me-2"></i>Filtros
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-4">
+        <div class="container">
+            <div class="row">
+                <!-- Filters Sidebar (Desktop) -->
+                <div class="col-lg-3 mb-4 d-none d-lg-block">
+                    <div class="filters-sidebar sticky-top" style="top: 100px;">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Filtros</h5>
+                                <button class="btn btn-sm btn-outline-secondary" id="clearFilters">
+                                    <i class="bi bi-x-circle me-1"></i>Limpar
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <!-- Search Filter -->
+                                <div class="mb-4">
+                                    <h6 class="fw-bold">Buscar</h6>
+                                    <input type="text" class="form-control" placeholder="Nome do produto..." 
+                                           id="searchFilter" aria-label="Buscar produtos">
+                                </div>
+
+                                <!-- Category Filter -->
+                                <div class="mb-4">
+                                    <h6 class="fw-bold">Categoria</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input category-filter" type="checkbox" value="feminino" id="catFeminino">
+                                        <label class="form-check-label" for="catFeminino">Feminino</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input category-filter" type="checkbox" value="masculino" id="catMasculino">
+                                        <label class="form-check-label" for="catMasculino">Masculino</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input category-filter" type="checkbox" value="infantil" id="catInfantil">
+                                        <label class="form-check-label" for="catInfantil">Infantil</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input category-filter" type="checkbox" value="acessorios" id="catAcessorios">
+                                        <label class="form-check-label" for="catAcessorios">Acessórios</label>
+                                    </div>
+                                </div>
+
+                                <!-- Price Range -->
+                                <div class="mb-4">
+                                    <h6 class="fw-bold">Faixa de Preço</h6>
+                                    <div class="price-range-container">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="small text-muted">R$ <span id="priceRangeMin">0</span></span>
+                                            <span class="small text-muted">R$ <span id="priceRangeMax">500</span></span>
+                                        </div>
+                                        <div class="range-slider">
+                                            <input type="range" class="form-range" id="priceSliderMin" min="0" max="500" value="0" step="10">
+                                            <input type="range" class="form-range" id="priceSliderMax" min="0" max="500" value="500" step="10">
+                                        </div>
+                                        <div class="row g-2 mt-2">
+                                            <div class="col-6">
+                                                <input type="number" class="form-control form-control-sm" placeholder="Min" 
+                                                       id="priceMin" min="0" max="500">
+                                            </div>
+                                            <div class="col-6">
+                                                <input type="number" class="form-control form-control-sm" placeholder="Max" 
+                                                       id="priceMax" min="0" max="500">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Size Filter -->
+                                <div class="mb-4">
+                                    <h6 class="fw-bold">Tamanho</h6>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <input type="checkbox" class="btn-check size-filter" id="sizeP" value="P">
+                                        <label class="btn btn-outline-secondary btn-sm" for="sizeP">P</label>
+                                        
+                                        <input type="checkbox" class="btn-check size-filter" id="sizeM" value="M">
+                                        <label class="btn btn-outline-secondary btn-sm" for="sizeM">M</label>
+                                        
+                                        <input type="checkbox" class="btn-check size-filter" id="sizeG" value="G">
+                                        <label class="btn btn-outline-secondary btn-sm" for="sizeG">G</label>
+                                        
+                                        <input type="checkbox" class="btn-check size-filter" id="sizeGG" value="GG">
+                                        <label class="btn btn-outline-secondary btn-sm" for="sizeGG">GG</label>
+                                    </div>
+                                </div>
+
+                                <!-- Color Filter -->
+                                <div class="mb-4">
+                                    <h6 class="fw-bold">Cor</h6>
+                                    <div class="color-swatches">
+                                        <div class="color-swatch" data-color="preto" title="Preto">
+                                            <input type="checkbox" class="color-filter" id="colorPreto" value="preto">
+                                            <label for="colorPreto" class="color-label" style="background-color: #000;"></label>
+                                        </div>
+                                        <div class="color-swatch" data-color="branco" title="Branco">
+                                            <input type="checkbox" class="color-filter" id="colorBranco" value="branco">
+                                            <label for="colorBranco" class="color-label" style="background-color: #fff; border: 1px solid #ddd;"></label>
+                                        </div>
+                                        <div class="color-swatch" data-color="azul" title="Azul">
+                                            <input type="checkbox" class="color-filter" id="colorAzul" value="azul">
+                                            <label for="colorAzul" class="color-label" style="background-color: #0d6efd;"></label>
+                                        </div>
+                                        <div class="color-swatch" data-color="vermelho" title="Vermelho">
+                                            <input type="checkbox" class="color-filter" id="colorVermelho" value="vermelho">
+                                            <label for="colorVermelho" class="color-label" style="background-color: #dc3545;"></label>
+                                        </div>
+                                        <div class="color-swatch" data-color="rosa" title="Rosa">
+                                            <input type="checkbox" class="color-filter" id="colorRosa" value="rosa">
+                                            <label for="colorRosa" class="color-label" style="background-color: #e91e63;"></label>
+                                        </div>
+                                        <div class="color-swatch" data-color="verde" title="Verde">
+                                            <input type="checkbox" class="color-filter" id="colorVerde" value="verde">
+                                            <label for="colorVerde" class="color-label" style="background-color: #198754;"></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Availability -->
+                                <div class="mb-4">
+                                    <h6 class="fw-bold">Disponibilidade</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="inStock">
+                                        <label class="form-check-label" for="inStock">
+                                            Apenas em estoque
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Discount Filter -->
+                                <div class="mb-4">
+                                    <h6 class="fw-bold">Desconto</h6>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="onSale">
+                                        <label class="form-check-label" for="onSale">
+                                            Em promoção
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Active Filters -->
+                                <div id="activeFilters" class="mb-3" style="display: none;">
+                                    <h6 class="fw-bold">Filtros Ativos</h6>
+                                    <div id="activeFiltersList" class="d-flex flex-wrap gap-1"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Area -->
+                <div class="col-lg-9">
+                    <!-- Search and Sort Bar -->
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+                        <div>
+                            <span id="resultsCount" aria-live="polite">Carregando produtos...</span>
+                            <div id="loadingIndicator" class="d-none">
+                                <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+                                Carregando...
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 align-items-center">
+                            <label for="sortSelect" class="form-label mb-0 d-none d-md-inline">Ordenar por:</label>
+                            <select class="form-select" id="sortSelect" style="min-width: 200px;" aria-label="Ordenar produtos">
+                                <option value="relevance">Relevância</option>
+                                <option value="name">Nome A-Z</option>
+                                <option value="name-desc">Nome Z-A</option>
+                                <option value="price-asc">Menor Preço</option>
+                                <option value="price-desc">Maior Preço</option>
+                                <option value="newest">Mais Recentes</option>
+                                <option value="discount">Maior Desconto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="row g-4" id="productsGrid" role="main" aria-label="Lista de produtos">
+                        <!-- Products will be loaded by JavaScript -->
+                    </div>
+
+                    <!-- No Results Message -->
+                    <div id="noResults" class="text-center py-5 d-none">
+                        <i class="bi bi-search display-1 text-muted"></i>
+                        <h4 class="mt-3">Nenhum produto encontrado</h4>
+                        <p class="text-muted">Tente ajustar os filtros ou buscar por outros termos.</p>
+                        <button class="btn btn-outline-primary" id="clearFiltersFromNoResults">
+                            <i class="bi bi-funnel me-1"></i>Limpar Filtros
+                        </button>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="Navegação de produtos" class="mt-5" id="paginationContainer">
+                        <ul class="pagination justify-content-center" id="pagination">
+                            <!-- Pagination will be generated by JavaScript -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5" role="contentinfo">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">ModaStyle</h5>
+                    <p class="text-muted">
+                        Sua loja de roupas online com as melhores tendências da moda.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-muted text-decoration-none">Sobre</a></li>
+                        <li><a href="contact.html" class="text-muted text-decoration-none">Contato</a></li>
+                        <li><a href="privacy.html" class="text-muted text-decoration-none">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center text-muted">
+                <p>&copy; 2024 ModaStyle. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Filters Offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="filtersOffcanvas" aria-labelledby="filtersOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="filtersOffcanvasLabel">
+                <i class="bi bi-funnel me-2"></i>Filtros
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body">
+            <!-- Mobile filters content - same as desktop but adapted -->
+            <div class="mobile-filters">
+                <!-- Search Filter -->
+                <div class="mb-4">
+                    <h6 class="fw-bold">Buscar</h6>
+                    <input type="text" class="form-control" placeholder="Nome do produto..." 
+                           id="searchFilterMobile" aria-label="Buscar produtos">
+                </div>
+
+                <!-- Category Filter -->
+                <div class="mb-4">
+                    <h6 class="fw-bold">Categoria</h6>
+                    <div class="form-check">
+                        <input class="form-check-input category-filter-mobile" type="checkbox" value="feminino" id="catFemininoMobile">
+                        <label class="form-check-label" for="catFemininoMobile">Feminino</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input category-filter-mobile" type="checkbox" value="masculino" id="catMasculinoMobile">
+                        <label class="form-check-label" for="catMasculinoMobile">Masculino</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input category-filter-mobile" type="checkbox" value="infantil" id="catInfantilMobile">
+                        <label class="form-check-label" for="catInfantilMobile">Infantil</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input category-filter-mobile" type="checkbox" value="acessorios" id="catAcessoriosMobile">
+                        <label class="form-check-label" for="catAcessoriosMobile">Acessórios</label>
+                    </div>
+                </div>
+
+                <!-- Price Range Mobile -->
+                <div class="mb-4">
+                    <h6 class="fw-bold">Faixa de Preço</h6>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <input type="number" class="form-control" placeholder="Min" 
+                                   id="priceMinMobile" min="0" max="500">
+                        </div>
+                        <div class="col-6">
+                            <input type="number" class="form-control" placeholder="Max" 
+                                   id="priceMaxMobile" min="0" max="500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Size Filter Mobile -->
+                <div class="mb-4">
+                    <h6 class="fw-bold">Tamanho</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <input type="checkbox" class="btn-check size-filter-mobile" id="sizePMobile" value="P">
+                        <label class="btn btn-outline-secondary btn-sm" for="sizePMobile">P</label>
+                        
+                        <input type="checkbox" class="btn-check size-filter-mobile" id="sizeMMobile" value="M">
+                        <label class="btn btn-outline-secondary btn-sm" for="sizeMMobile">M</label>
+                        
+                        <input type="checkbox" class="btn-check size-filter-mobile" id="sizeGMobile" value="G">
+                        <label class="btn btn-outline-secondary btn-sm" for="sizeGMobile">G</label>
+                        
+                        <input type="checkbox" class="btn-check size-filter-mobile" id="sizeGGMobile" value="GG">
+                        <label class="btn btn-outline-secondary btn-sm" for="sizeGGMobile">GG</label>
+                    </div>
+                </div>
+
+                <!-- Color Filter Mobile -->
+                <div class="mb-4">
+                    <h6 class="fw-bold">Cor</h6>
+                    <div class="color-swatches">
+                        <div class="color-swatch" data-color="preto" title="Preto">
+                            <input type="checkbox" class="color-filter-mobile" id="colorPretoMobile" value="preto">
+                            <label for="colorPretoMobile" class="color-label" style="background-color: #000;"></label>
+                        </div>
+                        <div class="color-swatch" data-color="branco" title="Branco">
+                            <input type="checkbox" class="color-filter-mobile" id="colorBrancoMobile" value="branco">
+                            <label for="colorBrancoMobile" class="color-label" style="background-color: #fff; border: 1px solid #ddd;"></label>
+                        </div>
+                        <div class="color-swatch" data-color="azul" title="Azul">
+                            <input type="checkbox" class="color-filter-mobile" id="colorAzulMobile" value="azul">
+                            <label for="colorAzulMobile" class="color-label" style="background-color: #0d6efd;"></label>
+                        </div>
+                        <div class="color-swatch" data-color="vermelho" title="Vermelho">
+                            <input type="checkbox" class="color-filter-mobile" id="colorVermelhoMobile" value="vermelho">
+                            <label for="colorVermelhoMobile" class="color-label" style="background-color: #dc3545;"></label>
+                        </div>
+                        <div class="color-swatch" data-color="rosa" title="Rosa">
+                            <input type="checkbox" class="color-filter-mobile" id="colorRosaMobile" value="rosa">
+                            <label for="colorRosaMobile" class="color-label" style="background-color: #e91e63;"></label>
+                        </div>
+                        <div class="color-swatch" data-color="verde" title="Verde">
+                            <input type="checkbox" class="color-filter-mobile" id="colorVerdeMobile" value="verde">
+                            <label for="colorVerdeMobile" class="color-label" style="background-color: #198754;"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Availability Mobile -->
+                <div class="mb-4">
+                    <h6 class="fw-bold">Disponibilidade</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="inStockMobile">
+                        <label class="form-check-label" for="inStockMobile">
+                            Apenas em estoque
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Discount Filter Mobile -->
+                <div class="mb-4">
+                    <h6 class="fw-bold">Desconto</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="onSaleMobile">
+                        <label class="form-check-label" for="onSaleMobile">
+                            Em promoção
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Filter Actions -->
+            <div class="d-flex gap-2 mt-4">
+                <button class="btn btn-outline-secondary flex-fill" id="clearFiltersMobile">
+                    <i class="bi bi-x-circle me-1"></i>Limpar
+                </button>
+                <button class="btn btn-primary flex-fill" data-bs-dismiss="offcanvas">
+                    <i class="bi bi-check-circle me-1"></i>Aplicar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Revolutionary Cart System -->
+    <link rel="stylesheet" href="assets/css/revolutionary-cart.css">
+    <script src="assets/js/revolutionary-cart.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/products.js"></script>
+</body>
+</html>
